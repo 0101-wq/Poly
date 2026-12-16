@@ -297,6 +297,13 @@ span.invi{cursor:default}
 .rv-nav .btn{flex:1;min-height:50px}
 .rv-nav .btn[disabled]{opacity:.4;cursor:default}
 
+/* disclaimer and empty start */
+.disclaim{margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-size:.9rem;line-height:1.55}
+.disclaim b{color:var(--bad)}
+.aidline{margin:14px 4px 4px;text-align:center;font-size:.8rem;color:var(--muted);line-height:1.5}
+.empty-start{display:flex;flex-direction:column;align-items:center;gap:10px;padding-bottom:14px}
+.empty-start .btn{font-size:.9rem}
+
 </style>
 </head>
 <body>
@@ -304,7 +311,7 @@ span.invi{cursor:default}
   <header class="top">
     <div>
       <h1>פוליפרמסי בביקור</h1>
-      <p class="sub"><span class="nw">Beers 2023</span> · <span class="nw">STOPP/START v3</span><br>למבוגרים מגיל 65</p>
+      <p class="sub"><span class="nw">Beers 2023</span> · <span class="nw">STOPP/START v3</span><br>למבוגרים מגיל 65 · <span class="nw">כלי עזר בלבד</span></p>
     </div>
     <div class="top-act">
       <button type="button" class="icon-btn" id="newBtn" aria-label="מטופל חדש" title="מטופל חדש"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 20c0-3.3 3.1-6 7-6s7 2.7 7 6"/><path d="M19 8v6M16 11h6"/></svg></button>
@@ -383,7 +390,7 @@ span.invi{cursor:default}
           <span id="copymsg" role="status"></span>
         </div>
       </section>
-      <p class="appver">גרסה 2.12.2026. עובד גם בלי אינטרנט; החישוב רץ במכשיר בלבד, ואין שמירה של נתוני מטופל.</p>
+      <p class="appver">גרסה 16.12.2026. כלי עזר בלבד. עובד גם בלי אינטרנט; החישוב רץ במכשיר בלבד, ואין שמירה של נתוני מטופל.</p>
   </section>
 </div>
 
@@ -405,6 +412,7 @@ span.invi{cursor:default}
   <div class="sh-grab" aria-hidden="true"></div>
   <div class="sh-head"><div class="sh-title"><span class="t">על הכלי</span></div><button type="button" class="icon-btn sm" data-close aria-label="סגירה">✕</button></div>
   <div class="sh-body">
+      <p class="disclaim"><b>כלי עזר בלבד.</b> הכלי מציג ממצאים לבדיקה לפי Beers 2023, STOPP/START v3 ועלוני התכשירים. הוא לא מחליף שיקול דעת קליני, היכרות עם המטופל ועיון בעלון, ויכולות להיות בו טעויות. ההחלטה הטיפולית והאחריות לה הן של הרופא המטפל.</p>
       <details class="foot" open>
         <summary>מה הכלי לא מכסה</summary>
         <ul>
@@ -2034,7 +2042,8 @@ function render() {
   var moreN = Object.keys(p.cond).filter(function (k) { return CONDS.some(function (c) { return c[0] === k && c[2]; }); }).length;
   $('moreHint').textContent = moreN ? moreN + ' מסומנים' : 'הוספה';
   /* tab 1: the list as entered, one status word per drug */
-  $('medList').innerHTML = meds.length ? meds.map(function (m, i) { return drugRow(m, r.per[i], true); }).join('') : '<p class="empty">אין תרופות ברשימה. הקלידו שם גנרי או מסחרי בשדה החיפוש.</p>';
+  $('medList').innerHTML = meds.length ? meds.map(function (m, i) { return drugRow(m, r.per[i], true); }).join('') : '<div class="empty-start"><p class="empty">אין תרופות ברשימה. הקלידו שם גנרי או מסחרי בשדה החיפוש.</p>' +
+    '<button type="button" class="btn btn-line" data-example>לראות דוגמה: אישה בת 84 עם 10 תרופות</button></div>';
   $('medCount').textContent = meds.length ? meds.length + ' תרופות' + (meds.length >= 10 ? ', 10 ומעלה' : meds.length >= 5 ? ', 5 ומעלה' : '') : '';
   /* tab 2: findings grouped by what to do */
   $('ctxLine').innerHTML = '<span class="pt-who">' + (head.length ? '<b>' + bidi(head.join(', ')) + '</b>' : '<b>נתוני מטופל חסרים</b>') + ' · ' + meds.length + ' תרופות</span>' + EDIT_SVG;
@@ -2054,6 +2063,7 @@ function render() {
     html += grp('gAmb', 'להתאים מינון או לנטר', G.amb.length, G.amb);
     html += eol ? '<p class="empty panel">סומן סוף חיים: START לא חל בטיפול פליאטיבי.</p>' : grp('gStart', 'לשקול להוסיף', 'START', r.start.map(startRow));
     if (G.info.length) html += '<details class="grp ginfo" id="gInfo"' + (infoOpen ? ' open' : '') + '><summary><span class="gi-t">מידע ותרופות בלי ממצא</span><span class="c">' + G.info.length + '</span>' + CHEV + '</summary><div class="list">' + G.info.join('') + '</div></details>';
+    html += '<p class="aidline">הממצאים הם הצעות לבדיקה, לא הוראות טיפול. ההחלטה בידי הרופא המטפל.</p>';
   }
   $('groups').innerHTML = html;
   var nRed = r.cnt.red + r.combos.filter(function (c) { return c.lvl === 'red'; }).length;
@@ -2236,6 +2246,7 @@ document.addEventListener('click', function (e) {
   else if (b.dataset.go) { var g = $(b.dataset.go); if (g) g.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
   else if (b.dataset.view) nav(b.dataset.view);
   else if (b.hasAttribute('data-close')) { closeAll(); syncModal(); }
+  else if (b.hasAttribute('data-example')) loadExample();
 });
 document.addEventListener('toggle', function (e) { if (e.target.id === 'gInfo') infoOpen = e.target.open; }, true);
 $('scrim').addEventListener('click', function () { closeAll(); syncModal(); });
@@ -2276,11 +2287,13 @@ function loadExample() {
   state.p = JSON.parse(JSON.stringify(EXAMPLE.p));
   state.meds = EXAMPLE.meds.map(function (x, i) { return { uid: i + 1, id: x[0], label: x[1] }; });
   state.nextUid = state.meds.length + 1; state.dec = {}; state.example = true; state.collapsed = true;
-  writePatient(); render(); showView('vFind');  /* no history entry at start-up: entries added without a tap may be skipped by Back */
+  writePatient(); render(); nav('vFind');  /* opened by a tap, so Back returns to the empty list */
 }
 function boot(data) {
   if (hState().m || hState().t) hReplace({});
-  if (data && data.meds && data.p) { restore(data); showView('vInput'); } else loadExample();
+  /* start empty: an example patient on screen can be mistaken for a real one; the example is one tap away */
+  if (data && data.meds && data.p) restore(data); else { writePatient(); render(); }
+  showView('vInput');
 }
 var hot = window.claude && window.claude.hot;
 if (hot && hot.snapshot) hot.snapshot(function () { return snap(); });

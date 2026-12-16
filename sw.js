@@ -1,5 +1,5 @@
 /* פוליפרמסי בביקור: עבודה בלי אינטרנט. הדף נטען מהרשת כשיש חיבור (כך מתקבלים עדכונים), ומהזיכרון כשאין. */
-const VERSION = 'poly-2026-12-06';
+const VERSION = 'poly-2026-12-16';
 const FONTS = 'poly-fonts';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png',
   './icons/maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png'];
