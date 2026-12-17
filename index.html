@@ -25,7 +25,7 @@
    LAYOUT phone: title, patient line, search, summary, list, combinations, START, note; desktop: patient panel sticky on the side */
 :root{
   --bg:#f2f6f5; --surface:#ffffff; --surface-glass:rgba(255,255,255,.92);
-  --ink:#13262b; --muted:#54686c; --line:#d3dedb; --line-soft:#e6eeec;
+  --ink:#13262b; --muted:#54686c; --line:#d3dedb; --line-soft:#e6eeec; --line-strong:#7d8f8c;
   --accent:#0b6b6f; --accent-soft:#e2f1f0; --accent-ink:#ffffff; --chip:#e6eeec; --check:#6b8185;
   --ok:#1b6638; --ok-bg:#dff1e5; --warn:#855600; --warn-bg:#fbeecf;
   --info:#473c8c; --info-bg:#e9e6f8; --bad:#9b1c1c; --bad-bg:#fbe3e1;
@@ -36,14 +36,14 @@
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --bg:#0e1618; --surface:#162023; --surface-glass:rgba(22,32,35,.92);
-  --ink:#e5eeec; --muted:#9db0b0; --line:#2a393c; --line-soft:#202d30;
+  --ink:#e5eeec; --muted:#9db0b0; --line:#2a393c; --line-soft:#202d30; --line-strong:#687f82;
   --accent:#5fc6c3; --accent-soft:#163335; --accent-ink:#04201f; --chip:#213033; --check:#5f777b;
   --ok:#8fd8a8; --ok-bg:#163423; --warn:#f0c66d; --warn-bg:#3a2c0d;
   --info:#bcb3f2; --info-bg:#28234a; --bad:#ffa39a; --bad-bg:#3f1916;
   --shadow-bar:0 -4px 18px rgba(0,0,0,.35); color-scheme:dark } }
 :root[data-theme="dark"]{
   --bg:#0e1618; --surface:#162023; --surface-glass:rgba(22,32,35,.92);
-  --ink:#e5eeec; --muted:#9db0b0; --line:#2a393c; --line-soft:#202d30;
+  --ink:#e5eeec; --muted:#9db0b0; --line:#2a393c; --line-soft:#202d30; --line-strong:#687f82;
   --accent:#5fc6c3; --accent-soft:#163335; --accent-ink:#04201f; --chip:#213033; --check:#5f777b;
   --ok:#8fd8a8; --ok-bg:#163423; --warn:#f0c66d; --warn-bg:#3a2c0d;
   --info:#bcb3f2; --info-bg:#28234a; --bad:#ffa39a; --bad-bg:#3f1916;
@@ -73,12 +73,12 @@ h2{font-family:var(--display);font-size:1.15rem;margin:0;line-height:1.2}
 .p-sep{border:0;border-top:1px solid var(--line-soft);margin:0}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
 .field{display:flex;flex-direction:column;gap:4px;font-size:.82rem;color:var(--muted)}
-.field input{font:inherit;font-size:1.2rem;font-weight:700;width:5.4rem;min-height:44px;padding:5px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-variant-numeric:tabular-nums}
+.field input{font:inherit;font-size:1.2rem;font-weight:700;width:5.4rem;min-height:44px;padding:5px 10px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink);font-variant-numeric:tabular-nums}
 .field input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .field .u{font-size:.74rem}
 input[type=number]{-moz-appearance:textfield;appearance:textfield}
 input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;width:max-content}
+.seg{display:flex;border:1px solid var(--line-strong);border-radius:10px;overflow:hidden;width:max-content}
 .seg label{padding:10px 18px;min-height:44px;display:inline-flex;align-items:center;cursor:pointer;font-weight:500;color:var(--ink);background:var(--surface)}
 .seg input,.chips input{position:absolute;opacity:0;pointer-events:none}
 .seg input:checked+label{background:var(--accent);color:var(--accent-ink);font-weight:700}
@@ -89,7 +89,7 @@ input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appear
 .nw{white-space:nowrap}
 .bg{display:flex;flex-direction:column;gap:6px;font-size:.82rem;color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
-.chips label{padding:7px 12px;min-height:38px;display:inline-flex;align-items:center;border-radius:10px;background:var(--surface);border:1px solid var(--line);color:var(--ink);cursor:pointer;font-size:.9rem;user-select:none}
+.chips label{padding:7px 12px;min-height:38px;display:inline-flex;align-items:center;border-radius:10px;background:var(--surface);border:1px solid var(--line-strong);color:var(--ink);cursor:pointer;font-size:.9rem;user-select:none}
 .chips input:checked+label{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
 .chips input:checked+label::before{content:"✓";margin-inline-end:5px;font-weight:700}
 .grp-t{font-size:.78rem;font-weight:700;color:var(--muted);margin:10px 0 2px}
@@ -111,7 +111,7 @@ summary::-webkit-details-marker{display:none}
 .pt-done{width:100%}
 /* search */
 .search{position:relative}
-.search input{width:100%;font:inherit;font-size:1rem;min-height:48px;padding:10px 14px;padding-inline-start:40px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}
+.search input{width:100%;font:inherit;font-size:1rem;min-height:48px;padding:10px 14px;padding-inline-start:40px;border:1px solid var(--line-strong);border-radius:12px;background:var(--surface);color:var(--ink)}
 .search input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .search .mag{position:absolute;inset-inline-start:12px;top:14px;width:20px;height:20px;stroke:var(--check);fill:none;stroke-width:2;stroke-linecap:round;pointer-events:none}
 .sugg{position:absolute;inset-inline:0;top:calc(100% + 4px);z-index:20;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.14);overflow:hidden}
@@ -123,7 +123,7 @@ summary::-webkit-details-marker{display:none}
 .quick{display:flex;gap:7px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;align-items:center}
 .quick::-webkit-scrollbar{display:none}
 .quick .ql{font-size:.8rem;color:var(--muted);flex:none}
-.quick button{flex:none;font:inherit;font-size:.86rem;min-height:36px;padding:5px 11px;border-radius:999px;border:1px dashed var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.quick button{flex:none;font:inherit;font-size:.86rem;min-height:40px;padding:5px 11px;border-radius:999px;border:1px dashed var(--line-strong);background:var(--surface);color:var(--ink);cursor:pointer}
 .quick button[disabled]{opacity:.45;cursor:default;border-style:solid}
 /* summary */
 .sum{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
@@ -167,12 +167,19 @@ details[open]>summary .chev{transform:rotate(180deg)}
 .p-ACB{background:var(--warn-bg);color:var(--warn)}
 .p-GABS{background:var(--chip);color:var(--ink)}
 .p-LBL{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.p-PROMPT{background:var(--accent);color:var(--accent-ink)}
+.p-CASC{background:transparent;color:var(--info);box-shadow:inset 0 0 0 1px var(--info)}
+a.pill.lnk{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;cursor:pointer}
+a.pill.lnk::after{content:"\2197";display:inline-block;margin-inline-start:3px;font-size:.9em}
+a.srcl{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+.l-oor .dot{background:var(--line)} .l-oor .txt{color:var(--muted)}
+.oor-h{margin:4px 0 0;font-size:.8rem;font-weight:700;color:var(--muted)}
 .alt{margin:0;font-size:.88rem;background:var(--bg);border-radius:10px;padding:8px 10px;line-height:1.5}
 .alt b{color:var(--ok)}
 .note{margin:0;font-size:.86rem;color:var(--muted)}
 .decrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .decrow .lbl{font-size:.8rem;color:var(--muted)}
-.decrow button{font:inherit;font-size:.84rem;font-weight:500;min-height:38px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.decrow button{font:inherit;font-size:.84rem;font-weight:500;min-height:44px;min-width:56px;padding:6px 12px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);cursor:pointer}
 .decrow button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:700}
 .rm{align-self:flex-start;font:inherit;font-size:.84rem;background:none;border:0;color:var(--bad);padding:6px 0;min-height:36px;cursor:pointer;text-decoration:underline}
 .plain{padding:12px 14px;display:flex;gap:12px;align-items:flex-start}
@@ -188,7 +195,7 @@ details[open]>summary .chev{transform:rotate(180deg)}
 .note-body{display:flex;flex-direction:column;gap:10px;padding-top:10px}
 .copyrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 #copymsg{font-size:.84rem;color:var(--muted)}
-textarea{width:100%;min-height:10rem;font:inherit;font-size:.84rem;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink);resize:vertical}
+textarea{width:100%;min-height:10rem;font:inherit;font-size:.84rem;border:1px solid var(--line-strong);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink);resize:vertical}
 .note-mode label{padding:6px 16px;min-height:36px;font-size:.86rem}
 .foot{font-size:.86rem;color:var(--muted);padding:2px}
 .foot>summary{font-weight:700;color:var(--ink);padding:6px 0;min-height:36px}
@@ -217,7 +224,7 @@ textarea{width:100%;min-height:10rem;font:inherit;font-size:.84rem;border:1px so
 
 /* ---------- v2: tabs, grouped findings, sheet, review ---------- */
 .top-act{display:flex;gap:6px;flex:none}
-.icon-btn{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--accent);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font:inherit;font-size:1rem;font-weight:700;padding:0}
+.icon-btn{width:42px;height:42px;border-radius:12px;border:1px solid var(--line-strong);background:var(--surface);color:var(--accent);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font:inherit;font-size:1rem;font-weight:700;padding:0}
 .icon-btn.sm{width:36px;height:36px;border-radius:10px;color:var(--muted)}
 .icon-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .view{display:flex;flex-direction:column;gap:12px}
@@ -276,7 +283,7 @@ body.noscroll{overflow:hidden}
 .sh-body .foot{padding:0}
 .inv{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .inv .lbl,.decrow .lbl{font-size:.8rem;color:var(--muted)}
-.invi{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:.84rem;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;min-height:34px}
+.invi{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:.84rem;padding:5px 10px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);cursor:pointer;min-height:34px}
 span.invi{cursor:default}
 .dot2{width:8px;height:8px;border-radius:50%;flex:none;background:var(--check)}
 .dot2.d3{background:var(--bad)} .dot2.d2{background:var(--warn)}
@@ -291,11 +298,22 @@ span.invi{cursor:default}
 .rv-title{font-family:var(--display);font-size:1.45rem;font-weight:700;line-height:1.2}
 .rv-title .br{font-family:var(--body);font-size:.95rem}
 .decbig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
-.decbig button{font:inherit;font-weight:700;min-height:50px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.decbig button{font:inherit;font-weight:700;min-height:50px;border-radius:12px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);cursor:pointer}
 .decbig button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
 .rv-nav{display:flex;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line-soft)}
 .rv-nav .btn{flex:1;min-height:50px}
 .rv-nav .btn[disabled]{opacity:.4;cursor:default}
+
+/* cascade questions */
+.qlist{background:var(--surface);border:1px solid var(--line-soft);border-radius:14px;overflow:hidden}
+.qcard{padding:12px 14px;display:flex;flex-direction:column;gap:6px;border-inline-start:4px solid transparent}
+.qcard+.qcard{border-top:1px solid var(--line-soft)}
+.qcard.yes{border-inline-start-color:var(--warn);background:var(--warn-bg)}
+.qcard .qt{margin:0;font-weight:700;line-height:1.4}
+.qcard .qx{margin:0;font-size:.92rem;line-height:1.5}
+.qcard .note,.qcard .alt{margin:0}
+.grp .note.lead{margin:0 2px 8px}
+.empty-start .btn+.btn{margin-top:-2px}
 
 /* disclaimer and empty start */
 .disclaim{margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-size:.9rem;line-height:1.55}
@@ -304,22 +322,41 @@ span.invi{cursor:default}
 .empty-start{display:flex;flex-direction:column;align-items:center;gap:10px;padding-bottom:14px}
 .empty-start .btn{font-size:.9rem}
 
+/* ---------- design review 17.12.2026 ---------- */
+.txt-btn{height:42px;display:inline-flex;align-items:center;gap:6px;padding:0 11px;border-radius:12px;border:1px solid var(--line-strong);background:var(--surface);color:var(--accent);font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.txt-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#exampleNote{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#exampleNote>span{flex:1 1 200px}
+.ex-clear{font:inherit;font-size:.82rem;font-weight:700;min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid var(--warn);background:transparent;color:var(--warn);cursor:pointer}
+.sev-3{border-radius:0;clip-path:polygon(29% 0,71% 0,100% 29%,100% 71%,71% 100%,29% 100%,0 71%,0 29%)}
+.mtp{white-space:nowrap}
+.qsrc{margin:0}
+.vac-h{margin:10px 2px 6px}
+.frow .t .br{display:block;margin-top:1px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.quick{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 30px);mask-image:linear-gradient(to left,transparent 0,#000 30px);padding-inline-end:26px}
+#condMain .grp-t:first-child{margin-top:4px}
+.theme-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.theme-row .lbl{font-size:.86rem;font-weight:700;color:var(--muted)}
+.seg-sm label{padding:6px 12px;min-height:40px;font-size:.88rem}
+.top h1{align-self:center}
+.top+.sub{margin-top:-8px}
+
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <div>
-      <h1>פוליפרמסי בביקור</h1>
-      <p class="sub"><span class="nw">Beers 2023</span> · <span class="nw">STOPP/START v3</span><br>למבוגרים מגיל 65 · <span class="nw">כלי עזר בלבד</span></p>
-    </div>
+    <h1>פוליפרמסי בביקור</h1>
     <div class="top-act">
-      <button type="button" class="icon-btn" id="newBtn" aria-label="מטופל חדש" title="מטופל חדש"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 20c0-3.3 3.1-6 7-6s7 2.7 7 6"/><path d="M19 8v6M16 11h6"/></svg></button>
+      <button type="button" class="txt-btn" id="newBtn" title="מנקה את כל הנתונים ומתחיל מטופל חדש"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 20c0-3.3 3.1-6 7-6s7 2.7 7 6"/><path d="M19 8v6M16 11h6"/></svg><span>מטופל חדש</span></button>
       <button type="button" class="icon-btn" id="aboutBtn" aria-label="על הכלי ומקורות" title="על הכלי ומקורות"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.5v.5"/></svg></button>
     </div>
   </header>
-  <p class="example" id="exampleNote">מוצגת דוגמה: אישה בת 84 עם 10 תרופות. לחיצה על שורה פותחת פרטים. אייקון המטופל למעלה מנקה הכול.</p>
-  <p class="example" id="ageWarn" hidden>Beers ו-STOPP/START נבנו לגיל המבוגר, ולכן מתחת לגיל 65 הממצאים שלהם הם רק אזהרה. עומס אנטיכולינרגי, אינטראקציות ומינון DOAC לפי העלון רלוונטיים בכל גיל.</p>
+  <p class="sub" id="subLine"><span class="nw">Beers 2023</span> · <span class="nw">STOPP/START v3</span><br>למבוגרים מגיל 65 · <span class="nw">כלי עזר בלבד</span></p>
+  <p class="example" id="exampleNote" hidden></p>
+  <p class="example" id="ageWarn" hidden></p>
+  <p class="example" id="revHint" hidden></p>
 
   <section class="view" id="vInput" aria-label="מטופל ותרופות" hidden>
       <section class="panel" id="patient" aria-label="נתוני המטופל">
@@ -345,13 +382,13 @@ span.invi{cursor:default}
           <p class="renal" id="renalOut"></p>
           <hr class="p-sep">
           <div class="bg">מצבים
-            <div class="chips" id="condMain"></div>
+            <div id="condMain"></div>
           </div>
           <details class="drawer" id="moreDrawer">
             <summary><span>מצבים ומעבדה נוספים</span><span class="hint" id="moreHint">הוספה</span></summary>
             <div id="condMore"></div>
           </details>
-          <button type="button" class="btn btn-main pt-done" id="ptDone">סיום, לרשימת התרופות</button>
+          <button type="button" class="btn btn-line pt-done" id="ptDone">סיום, לרשימת התרופות</button>
         </div>
       </section>
       <section class="panel" aria-label="הוספת תרופות">
@@ -365,7 +402,7 @@ span.invi{cursor:default}
 
       <div class="sec-h"><h2>התרופות</h2><span class="c" id="medCount"></span></div>
       <div class="list" id="medList"></div>
-      <button type="button" class="btn btn-main wide" data-view="vFind">לממצאים</button>
+      <button type="button" class="btn btn-main wide" id="toFind" data-view="vFind">לממצאים</button>
   </section>
 
   <section class="view" id="vFind" aria-label="ממצאים" hidden>
@@ -390,7 +427,7 @@ span.invi{cursor:default}
           <span id="copymsg" role="status"></span>
         </div>
       </section>
-      <p class="appver">גרסה 16.12.2026. כלי עזר בלבד. עובד גם בלי אינטרנט; החישוב רץ במכשיר בלבד, ואין שמירה של נתוני מטופל.</p>
+      <p class="appver">גרסה 17.12.2026, עם PROMPT ו-ThinkCascades. כלי עזר בלבד. עובד גם בלי אינטרנט; החישוב רץ במכשיר בלבד, ואין שמירה של נתוני מטופל.</p>
   </section>
 </div>
 
@@ -412,10 +449,14 @@ span.invi{cursor:default}
   <div class="sh-grab" aria-hidden="true"></div>
   <div class="sh-head"><div class="sh-title"><span class="t">על הכלי</span></div><button type="button" class="icon-btn sm" data-close aria-label="סגירה">✕</button></div>
   <div class="sh-body">
-      <p class="disclaim"><b>כלי עזר בלבד.</b> הכלי מציג ממצאים לבדיקה לפי Beers 2023, STOPP/START v3 ועלוני התכשירים. הוא לא מחליף שיקול דעת קליני, היכרות עם המטופל ועיון בעלון, ויכולות להיות בו טעויות. ההחלטה הטיפולית והאחריות לה הן של הרופא המטפל.</p>
+      <p class="disclaim"><b>כלי עזר בלבד.</b> הכלי מציג ממצאים לבדיקה לפי Beers 2023 ו-STOPP/START v3 (גיל 65 ומעלה), PROMPT (גילי 45–64), ThinkCascades ועלוני התכשירים. הוא לא מחליף שיקול דעת קליני, היכרות עם המטופל ועיון בעלון, ויכולות להיות בו טעויות. ההחלטה הטיפולית והאחריות לה הן של הרופא המטפל.</p>
+      <div class="theme-row"><span class="lbl">תצוגה</span><div class="seg seg-sm" role="radiogroup" aria-label="תצוגה"><input type="radio" name="theme" id="thAuto" value="auto"><label for="thAuto">לפי המכשיר</label><input type="radio" name="theme" id="thLight" value="light"><label for="thLight">בהיר</label><input type="radio" name="theme" id="thDark" value="dark"><label for="thDark">כהה</label></div></div>
       <details class="foot" open>
         <summary>מה הכלי לא מכסה</summary>
         <ul>
+          <li>מצב גיל: מגיל 65 Beers 2023 ו-STOPP/START v3; בגילי 45–64 PROMPT; מתחת לגיל 45 רק בדיקות שאינן תלויות גיל. בלי גיל, הכלי עובד במצב 65 ומעלה. מתחת לגיל 65, ממצאי Beers (טבלאות 2–4), STOPP (חוץ מ-E) ו-START לכל תרופה מוצגים בקבוצה המקופלת "מחוץ לטווח הגיל", לידיעה בלבד. שילובים (אינטראקציות, כפילות, עומס אנטיכולינרגי), ספי תפקוד כליה (Beers טבלה 6, STOPP E) ומינון DOAC לפי העלון רצים בכל גיל. זו החלטת תכנון של הכלי, לא המלצה של מחברי הקריטריונים.</li>
+          <li>PROMPT (Cooper 2014, טבלה 4): 22 קריטריונים בתמצית בעברית. קריטריונים 1, 2, 5, 8, 10, 14, 15, 18 ו-20 תלויים במינון או במשך, ולכן מוצגים כתנאי. בגילי 45–64 כרטיס PROMPT לא עולה מעל כתום, חוץ מאינטראקציות, כי בקוהורט אירי ממצאי PROMPT לא נקשרו לביקורי מיון או רופא אחרי תקנון. PROMPT 19 מופעל רק על glibenclamide (האם גם glimepiride: החלטה פתוחה). כללי האינטראקציה של PROMPT (12, 16 ו-21 עם SSRI) רצים בכל גיל. סימון "מומלצת סקירה" מופיע מתחת לגיל 65 כשיש 4 תרופות ומעלה, המנבא החזק ביותר לממצא PROMPT, ואינו חוסם שום בדיקה.</li>
+          <li>ThinkCascades: 9 קסקדות מוצגות כשאלה לרופא, בכל גיל ובכל מספר תרופות, כי הכלי לא יודע איזו תרופה התחילה קודם. הרשימה נבנתה לגיל המבוגר. הסדר לפי המחקר האירי: חמש הקסקדות עם אות חיובי קודם. רשימת התרופות לוורטיגו (betahistine, cinnarizine, dimenhydrinate, meclizine, prochlorperazine) ולשינה (Z-drugs, BZD, doxepin במינון נמוך, trazodone) היא הצעה של הכלי, ועדיין לא אומתה מול נספחי המאמרים. בגיל 65 ומעלה, קסקדה 3 (אנטיפסיכוטי ותרופה אנטי-פרקינסונית) מכוסה ב-STOPP D13 ו-D23, ולכן נשאלת רק על amantadine. שאלה כללית אחת מכסה קסקדות מחוץ לרשימה.</li>
           <li>הכלי לא יודע מינון, משך או התוויה. קריטריון שתלוי בהם מוצג כתנאי ("אם ניתן ל...", "מעל 8 שבועות").</li>
           <li>Beers לא חל בהוספיס ובסוף חיים, ו-START לא חל בטיפול פליאטיבי. סימון "סוף חיים" מסתיר את START.</li>
           <li>Beers נבנה לארה״ב. לתרופות שלא משווקות שם (למשל metamizole) אין קריטריון, ותרופה שאינה מופיעה בשמה מסומנת לפי הקבוצה שלה, עם הערה.</li>
@@ -431,6 +472,7 @@ span.invi{cursor:default}
           <li>CrCl מחושב ב-Cockcroft-Gault עם משקל בפועל, ו-eGFR ב-CKD-EPI 2021 (בלי גזע). Beers משתמש ב-CrCl ו-STOPP ב-eGFR; כשאחד חסר, הכלי משתמש בשני ומציין זאת. eGFR שהוזן ידנית גובר על המחושב.</li>
           <li>השמות המסחריים הישראליים נועדו לחיפוש בלבד. חלקם נבדקו ב-medic.co.il; הזמינות בשוק משתנה.</li>
           <li>נוסח הקריטריונים כאן הוא תמצית בעברית, לא ציטוט. רשימת STOPP/START v3 נלקחה מתרגום ספרדי של נספח 1, כי הנספח באנגלית לא היה נגיש; הקודים והנוסח של הקריטריונים החדשים הוצלבו מול הטבלה המשלימה ב-Drug Safety 2024.</li>
+          <li>בפרטי כל ממצא, קוד המקור (Beers, STOPP, START, PROMPT, ThinkCascades, ACB, GABS) הוא קישור למאמר המקור; Beers T6 מקשר לקובץ עם טבלה 6. בכרטיסי האינטראקציות ובממצאי העלון, התווית מציגה את שם המקור (עלון, רגולטור או מאמר) והיא קישור אליו. ממצאים מסוג "מידע" ו"כליה" הם הערות של הכלי, לא קריטריון ממקור.</li>
           <li>שום נתון על המטופל לא נשמר: הכול נמחק ברענון, ב"מטופל חדש" או אחרי 40 דקות ללא פעילות.</li>
         </ul>
       </details>
@@ -446,10 +488,18 @@ span.invi{cursor:default}
           <li>Boustani M, et al. Impact of anticholinergics on the aging brain: a review and practical application. Aging Health 2008;4(3):311-20. Campbell NL, et al. The 2012 update to the anticholinergic cognitive burden scale. J Am Geriatr Soc 2013;61(S1):S142-S143. רשימת ACB, © 2008, 2012 Regenstrief Institute (Aging Brain Care). <a target="_blank" rel="noopener" href="https://www.hii.iu.edu/resources/anticholinergic-cognitive-burden-scale.pdf">PDF</a></li>
           <li>Drugs on the Anticholinergic Burden (ACB) scale, NHS Bristol, North Somerset and South Gloucestershire (הסף 3 ומעלה ו-prednisolone). <a target="_blank" rel="noopener" href="https://remedy.bnssg.icb.nhs.uk/media/2397/anticholinergic-burden-abc-scale.pdf">PDF</a></li>
           <li>Kiesel EK, Hopf YM, Drey M. An anticholinergic burden score for German prescribers: score development. BMC Geriatrics 2018 (doi:10.1186/s12877-018-0929-6), Table 4, רישיון CC BY 4.0. <a target="_blank" rel="noopener" href="https://link.springer.com/article/10.1186/s12877-018-0929-6">מאמר</a></li>
-          <li>עלונים ומקורות לשכבת האינטראקציות והעלון: Entresto ו-Lixiana (העלון הישראלי, <a target="_blank" rel="noopener" href="https://medic.co.il/drug/entresto/">medic.co.il</a>); Xarelto (<a target="_blank" rel="noopener" href="https://medic.co.il/drug/xarelto-15-mg/">medic.co.il</a>); Eliquis, Pradaxa, Brilique, Ranexa, Multaq, Rasilez ו-Azilect (SmPC אירופי); Colcrys ו-Lanoxin (עלון FDA); MHRA, simvastatin, 2012; EMA, clopidogrel ו-PPI, 2010; EMA, חסימה כפולה של RAAS, 2014; SPS, methotrexate, 2023; Malhi ואחרים, Australian Prescriber, ליתיום; Lapi ואחרים, BMJ 2013;346:e8525; עלון tramadol (נוסח PhVWP האירופי, 2012).</li>
+          <li>עלונים ומקורות לשכבת האינטראקציות והעלון. העלון הישראלי (medic.co.il): <a target="_blank" rel="noopener" href="https://medic.co.il/drug/entresto/">Entresto</a>, <a target="_blank" rel="noopener" href="https://medic.co.il/lixiana">Lixiana</a>, <a target="_blank" rel="noopener" href="https://medic.co.il/drug/xarelto-15-mg/">Xarelto</a>, <a target="_blank" rel="noopener" href="https://medic.co.il/drug/tramadex/">Tramadex</a>, <a target="_blank" rel="noopener" href="https://medic.co.il/drug/arcoxia-30-mg/">Arcoxia</a>. SmPC אירופי: <a target="_blank" rel="noopener" href="https://www.ema.europa.eu/en/documents/product-information/eliquis-epar-product-information_en.pdf">Eliquis</a>, <a target="_blank" rel="noopener" href="https://www.ema.europa.eu/en/documents/product-information/pradaxa-epar-product-information_en.pdf">Pradaxa</a>, <a target="_blank" rel="noopener" href="https://www.ema.europa.eu/en/medicines/human/EPAR/brilique">Brilique</a>, <a target="_blank" rel="noopener" href="https://www.ema.europa.eu/en/documents/product-information/ranexa-epar-product-information_en.pdf">Ranexa</a>, <a target="_blank" rel="noopener" href="https://www.ema.europa.eu/en/documents/product-information/multaq-epar-product-information_en.pdf">Multaq</a>, <a target="_blank" rel="noopener" href="https://www.ema.europa.eu/en/documents/product-information/rasilez-epar-product-information_en.pdf">Rasilez</a>, <a target="_blank" rel="noopener" href="https://www.ema.europa.eu/en/documents/product-information/azilect-epar-product-information_en.pdf">Azilect</a> (Brilique: עמוד ה-EPAR). עלון FDA: <a target="_blank" rel="noopener" href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/022352s022lbl.pdf">Colcrys</a>, <a target="_blank" rel="noopener" href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d91e3646-4c63-4512-ab22-db39c085c4dc">Lanoxin</a>, <a target="_blank" rel="noopener" href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a40d0e73-3f9f-4b01-979d-402c9cdaeb60">Azilect</a>, <a target="_blank" rel="noopener" href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=043d9e51-bfa2-4add-9058-5ece332f7e99">Zanaflex</a>, <a target="_blank" rel="noopener" href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2d6675e4-5859-4be2-8037-a20ce9f707aa">Celebrex</a>. SmPC בריטי: <a target="_blank" rel="noopener" href="https://www.medicines.org.uk/emc/product/7295/smpc">moclobemide (Sandoz)</a>. <a target="_blank" rel="noopener" href="https://www.gov.uk/drug-safety-update/simvastatin-updated-advice-on-drug-interactions">MHRA, simvastatin, 2012</a>; <a target="_blank" rel="noopener" href="https://www.ema.europa.eu/en/news/public-statement-interaction-between-clopidogrel-and-proton-pump-inhibitors">EMA, clopidogrel ו-PPI, 2010</a>; <a target="_blank" rel="noopener" href="https://www.ema.europa.eu/en/medicines/human/referrals/renin-angiotensin-system-ras-acting-agents">EMA, חסימה כפולה של RAS, 2014</a>; <a target="_blank" rel="noopener" href="https://www.sps.nhs.uk/articles/managing-interactions-with-methotrexate/">SPS, methotrexate</a>; <a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7358048/">Malhi ואחרים, Australian Prescriber 2020, ליתיום</a>; <a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3541472/">Lapi ואחרים, BMJ 2013;346:e8525</a>.</li>
           <li>CredibleMeds (AZCERT), רשימת התרופות בסיכון ידוע ל-TdP. <a target="_blank" rel="noopener" href="https://crediblemeds.org/">crediblemeds.org</a></li>
           <li>CKD-EPI 2021 (Inker LA, et al. N Engl J Med 2021;385:1737). <a target="_blank" rel="noopener" href="https://www.kidney.org/professionals/ckd-epi-creatinine-equation-2021">NKF</a></li>
           <li>אינדקס התרופות הישראלי, לבדיקת שמות מסחריים. <a target="_blank" rel="noopener" href="https://medic.co.il/">medic.co.il</a></li>
+          <li>Cooper JA, et al. The PROMPT criteria (PRescribing Optimally in Middle-aged People's Treatments). BMC Health Serv Res 2014;14:484, טבלה 4. <a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4229620/">PMC</a></li>
+          <li>Prevalence and predictors of potentially inappropriate prescribing in middle-aged adults: a repeated cross-sectional study. BJGP 2021 (4 תרופות קבועות ומעלה כמנבא). <a target="_blank" rel="noopener" href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8136579/">PMC</a></li>
+          <li>Moriarty F, et al. BMJ Open 2017;7:e016562 (PROMPT ותוצאים בגיל העמידה, TILDA). <a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5652466/">PMC</a></li>
+          <li>McCarthy LM, et al. ThinkCascades: A Tool for Identifying Clinically Important Prescribing Cascades Affecting Older People. Drugs Aging 2022;39(10):829–840. <a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9477172/">PMC</a></li>
+          <li>Doherty AS, et al. Ann Fam Med 2025;23(3) (ThinkCascades בבני 65 ומעלה באירלנד; אות חיובי ב-5 מתוך 9). <a target="_blank" rel="noopener" href="https://www.annfammed.org/content/early/2025/06/05/afm.240383">Annals of Family Medicine</a></li>
+          <li>Savage RD, et al. JAMA Intern Med 2020;180(5):643–651 (CCB ו-loop). <a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7042805/">PMC</a></li>
+          <li>Coupland CAC, et al. JAMA Intern Med 2019;179(8):1084–1093 (אנטיכולינרגיים ודמנציה מגיל 55). <a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6593623/">PMC</a></li>
+          <li>Hanlon P, et al. Assessing Risks of Polypharmacy Involving Medications With Anticholinergic Properties. Ann Fam Med 2020;18(2):148–155. <a target="_blank" rel="noopener" href="https://www.annfammed.org/content/18/2/148">Annals of Family Medicine</a></li>
         </ol>
       </details>
   </div>
@@ -604,18 +654,18 @@ var DRUGS_RAW = [
 ['ergoloid','Ergoloid mesylates','Hydergine','ergoloid'],
 ['meprobamate','Meprobamate','','meprobamate'],
 /* ---------- Antihistamines, antiemetics, GI ---------- */
-['dimenhydrinate','Dimenhydrinate','Travamin|Dramamine|טרבמין','fgah fgahB ach'],
+['dimenhydrinate','Dimenhydrinate','Travamin|Dramamine|טרבמין','fgah fgahB ach vestSed'],
 ['hydroxyzine','Hydroxyzine','Otarex|Atarax|אוטרקס','fgah fgahB ach'],
 ['promethazine','Promethazine','Phenergan|פנרגן','fgah fgahB ach antiemeticDA phenothiazine qt'],
 ['chlorpheniramine','Chlorpheniramine','','fgah fgahB ach'],
 ['diphenhydramine','Diphenhydramine (פומי)','Benadryl','fgah fgahB ach'],
 ['doxylamine','Doxylamine','','fgah fgahB ach'],
 ['cyproheptadine','Cyproheptadine','Periactin','fgah fgahB ach'],
-['meclizine','Meclizine','','fgah fgahB ach'],
+['meclizine','Meclizine','','fgah fgahB ach vestSed'],
 ['clemastine','Clemastine','Tavegyl','fgah fgahB ach','הוסר מהרשימה המפורשת של Beers 2023 בגלל שימוש נמוך, ועדיין נחשב לא מתאים: הקריטריון חל על כל הקבוצה.'],
 ['dexchlorpheniramine','Dexchlorpheniramine','Polaramine','fgah fgahB ach','הוסר מהרשימה המפורשת של Beers 2023 בגלל שימוש נמוך, ועדיין נחשב לא מתאים: הקריטריון חל על כל הקבוצה.'],
-['cinnarizine','Cinnarizine','Stugeron|סטוגרון','fgah fgahB achX dipCause','אנטיהיסטמין דור 1 (piperazine, כמו meclizine) שאינו מופיע בשמו ב-Beers; הקריטריון חל על כל הקבוצה. לא נספר כאנטיכולינרגי חזק לפי Table 7. גורם מוכר לפרקינסוניזם תרופתי.'],
-['prochlorperazine','Prochlorperazine','Stemetil','antiemeticDA ach phenothiazine qt ap','אנטיפסיכוטי פנותיאזיני. Beers מתיר אנטיפסיכוטי כאנטי-אמטי לזמן קצר בלבד; STOPP D21 מתיר אותו לבחילה, להקאות ולוורטיגו.'],
+['cinnarizine','Cinnarizine','Stugeron|סטוגרון','fgah fgahB achX dipCause vestSed','אנטיהיסטמין דור 1 (piperazine, כמו meclizine) שאינו מופיע בשמו ב-Beers; הקריטריון חל על כל הקבוצה. לא נספר כאנטיכולינרגי חזק לפי Table 7. גורם מוכר לפרקינסוניזם תרופתי.'],
+['prochlorperazine','Prochlorperazine','Stemetil','antiemeticDA ach phenothiazine qt ap vestSed','אנטיפסיכוטי פנותיאזיני. Beers מתיר אנטיפסיכוטי כאנטי-אמטי לזמן קצר בלבד; STOPP D21 מתיר אותו לבחילה, להקאות ולוורטיגו.'],
 ['loratadine','Loratadine','Loratadim|Lorastine|Allergyx|לוראטדין','ah2'],
 ['clarinase','Loratadine + pseudoephedrine','Clarinase','ah2','pseudoephedrine הוא סימפתומימטי: עלול להעלות ל״ד ולגרום לאצירת שתן, בעיקר ב-BPH. אין עליו קריטריון ב-Beers או ב-STOPP.'],
 ['desloratadine','Desloratadine','Aerius|Des-loratadim|דסלוראטדין','ah2'],
@@ -625,7 +675,7 @@ var DRUGS_RAW = [
 ['metoclopramide','Metoclopramide','Pramin|Primperan|פרמין','metoclopramide'],
 ['domperidone','Domperidone','Motilium|מוטיליום','qt','לא מופיע בשמו ב-Beers 2023 או ב-STOPP v3. סיכון ידוע ל-TdP לפי CredibleMeds, ולכן נספר ב-STOPP B15.'],
 ['ondansetron','Ondansetron','Zofran','qt'],
-['betahistine','Betahistine','Betaserc|בטסרק','',''],
+['betahistine','Betahistine','Betaserc|בטסרק','vestSed',''],
 ['omeprazole','Omeprazole','Omepradex|Losec|אומפרדקס|לוסק','ppi'],
 ['esomeprazole','Esomeprazole','Nexium|נקסיום','ppi'],
 ['pantoprazole','Pantoprazole','Controloc|קונטרולוק','ppi'],
@@ -652,6 +702,7 @@ var DRUGS_RAW = [
 ['gaviscon','Alginate','Gaviscon','',''],
 /* ---------- Antithrombotics ---------- */
 ['aspirinLow','Aspirin 75-100 מ״ג','Micropirin|Cartia|Tevapirin|Aspirin Cardio|מיקרופירין|קרטיה','aspirinLow antiplatelet'],
+['aspirinMid','Aspirin 150-325 מ״ג (נוגד טסיות)','','antiplatelet aspirinMid','מינון נוגד טסיות מעל המקובל (75-100 מ״ג).'],
 ['clopidogrel','Clopidogrel','Plavix|Clopidexcel|Clood|פלביקס','antiplatelet clopidogrel'],
 ['prasugrel','Prasugrel','Effient|Prasugrel Teva','antiplatelet p2y12potent'],
 ['ticagrelor','Ticagrelor','Brilinta|ברילינטה','antiplatelet p2y12potent pgpInh'],
@@ -809,6 +860,8 @@ var DRUGS_RAW = [
 ['salbutamol','Salbutamol','Ventolin|Salbutrim','',''],
 ['theophylline','Theophylline','Theophylline','theophylline'],
 ['montelukast','Montelukast','Singulair','',''],
+['carbocisteine','Carbocisteine','Mucolit|Mical|Tiptipot Mucolit|מוקוליט','mucolytic'],
+['acetylcysteine','Acetylcysteine פומי','Siran|סירן','mucolytic'],
 /* ---------- Urology ---------- */
 ['oxybutynin','Oxybutynin','Novitropan|Ditropan|Lyrinel|נוביטרופן|דיטרופן','oabAntimusc ach constipating'],
 ['tolterodine','Tolterodine','Detrusitol','oabAntimusc ach constipating'],
@@ -972,6 +1025,8 @@ var ENGINE = (function () {
       if (has('lama') || has('sama')) t.antimuscInh = 1;
       if (has('antiplateletOther')) t.antithrombotic = 1;
       if (r[0] === 'clonidine') t.centralAHB = 1;
+      if (has('opioid') && !has('opioidWeak') && !has('tramadol')) t.strongOpioid = 1;
+      if (has('zdrug') || has('bzd') || r[0] === 'doxepinLow' || r[0] === 'trazodone') t.sleepAgent = 1;
       var brands = (r[2] || '').split('|').filter(Boolean);
       var a = acb[r[0]], g = gabs[r[0]];
       var d = { id: r[0], name: r[1], brands: brands, tags: t, note: r[4] || '', keys: [r[1]].concat(brands).map(norm),
@@ -1368,6 +1423,30 @@ var ENGINE = (function () {
     if (T('gaba')) push('STOPP', 'L5', 'info', 'gabapentinoid לכאב שאינו נוירופתי: אין ראיה ליעילות.');
     if (T('paracetamol') && C('liver')) push('STOPP', 'L6', 'amb', '3 גרם ומעלה ליממה עם תת-תזונה (BMI מתחת ל-18) או מחלת כבד כרונית: הפטוטוקסיות.');
 
+    /* ---------- PROMPT (Cooper 2014, Table 4), for ages 45-64. Computed below 65; evaluate() decides where it shows.
+       Dose and duration are unknown, so those criteria are worded as conditions. Capped at amber: in a cohort aged 45-64
+       PROMPT findings were not linked to ED or GP visits after adjustment (Moriarty 2017). ---------- */
+    if (X.mode !== 'old') {
+      var PR = function (n, lvl, x) { push('PROMPT', String(n), lvl, x); };
+      if (T('laxStim') && !H('opioid')) PR(1, 'info', 'אם ניתן כקו ראשון לעצירות יותר מ-4 שבועות: משלשל ממריץ לא מומלץ לשימוש כזה. החריג הוא עצירות מאופיואידים.');
+      if (T('ppi')) {
+        var pInd = H('nsaid') || H('cox2') || H('steroidSys') || C('gerd');
+        PR(2, pInd ? 'info' : 'amb', 'אם המינון מעל מינון האחזקה יותר מ-8 שבועות: להוריד למינון אחזקה. החריג הוא מצבים נדירים כמו Zollinger-Ellison.' + (pInd ? ' נראית התוויה לשימוש ממושך (NSAID, סטרואיד או GERD קשה), אבל גם אז במינון אחזקה.' : ''));
+      }
+      if (T('alpha1ns') && C('htn') && !X.ds.some(function (o) { return o !== d && o.tags.antihtn && !o.tags.alpha1ns; })) { PR(4, 'amb', 'חוסם alpha כמונותרפיה ליתר לחץ דם: לא מומלץ.'); alt.push(ALT.htn); }
+      if (T('aspirinMid') || T('aspirinHigh')) PR(5, 'amb', (T('aspirinHigh') ? 'אם ניתן כנוגד טסיות: ' : '') + 'אספירין כנוגד טסיות לא מעל 150 מ״ג ליום.');
+      if (T('dipyridamole') && !X.ds.some(function (o) { return o !== d && (o.tags.antiplatelet || o.tags.antiplateletOther || o.tags.anticoag); })) PR(7, 'amb', 'dipyridamole פומי קצר טווח כמונותרפיה נוגדת טסיות: לא מומלץ.');
+      if (T('fgah')) PR(8, 'amb', 'אם ניתן כקו ראשון יותר מ-7 ימים: אנטיהיסטמין דור 1 לא מומלץ לשימוש כזה.');
+      if (T('theophylline') && C('copd') && !H('lama') && !H('laba') && !H('ics') && !H('sama')) PR(9, 'amb', 'theophylline כמונותרפיה באסטמה או ב-COPD: לא מומלץ.');
+      if (T('mucolytic')) PR(11, 'info', C('copd') ? 'מוקוליטי לא באופן שגרתי ב-COPD יציב.' : 'אם ניתן באופן שגרתי ב-COPD יציב: לא מומלץ.');
+      if (T('tca') && C('depression')) PR(13, 'amb', 'TCA לא כקו ראשון לדיכאון.');
+      if (T('bzd')) PR(14, 'amb', 'שימוש יותר מ-4 שבועות: לא מומלץ. בשימוש ממושך, להפחית בהדרגה.');
+      if (T('zdrug')) PR(15, 'amb', 'שימוש יותר מ-4 שבועות: לא מומלץ.');
+      if (T('nitrofurantoin')) PR(18, 'info', 'לדלקת פשוטה בדרכי השתן התחתונות: לא יותר מ-7 ימים.');
+      if (d.id === 'glibenclamide') PR(19, 'amb', 'SU ארוך טווח: להימנע בסוכרת.');
+      if (T('nsaid') || T('cox2')) PR(20, 'amb', 'שימוש יותר מ-3 חודשים: לא מומלץ.');
+    }
+
     /* ---------- label layer (outside Beers and STOPP): DOAC dose in AF and renal contraindications ---------- */
     var af = C('af'), age = X.p.age, wt = X.p.wt, scr = X.p.cr;
     function lbl(lvl, x) { push('עלון', '', af || lvl === 'red' ? lvl : 'info', (af ? '' : 'אם ההתוויה היא AF: ') + x); }
@@ -1512,7 +1591,12 @@ var ENGINE = (function () {
         if (nsB.length) r.push(['Beers', 'T2']);
         if (oac.length) r.push(['STOPP', 'C10']);
         if (st.length) r.push(['STOPP', 'H7']);
-        add(r, 'red', 'NSAID + ' + nm(partners), ns.concat(partners), 'דימום GI וכיב. להימנע גם בשימוש קבוע קצר, אלא אם חלופות לא יעילות וניתנת גסטרופרוטקציה.' + (st.length ? ' H7: NSAID עם סטרואיד לדלקת פרקים – יותר כיבים.' : ''));
+        var aspL = apl.filter(function (m) { return m.drug.tags.aspirinLow; }), gProt = L(function (t) { return t.ppi || t.h2ra; }).length > 0;
+        if (X.mode === 'mid' && aspL.length && !gProt) r.push(['PROMPT', '21']);
+        if (!r.length) {
+          var cxK = []; ns.forEach(function (m) { var k = m.drug.id === 'celecoxib' ? 'celebrex' : m.drug.id === 'etoricoxib' ? 'arcoxia' : ''; if (k && cxK.indexOf(k) < 0) cxK.push(k); });
+          add([['אינטראקציה', '', cxK.sort().join('+')]], 'amb', 'COX-2 + ' + nm(partners), ns.concat(partners), 'סיכון מוגבר לדימום, בעיקר ממערכת העיכול.' + (apl.some(function (m) { return /^aspirin/.test(m.drug.id); }) ? ' עם aspirin הסיכון לכיב ולסיבוכי GI עולה גם במינון נמוך.' : '') + ' לעקוב אחר סימני דימום.');
+        } else add(r, 'red', 'NSAID + ' + nm(partners), ns.concat(partners), 'דימום GI וכיב. להימנע גם בשימוש קבוע קצר, אלא אם חלופות לא יעילות וניתנת גסטרופרוטקציה.' + (st.length ? ' H7: NSAID עם סטרואיד לדלקת פרקים – יותר כיבים.' : ''));
       }
     }
     var tmx = L(function (t) { return t.tmpSmx; }), raa = L(function (t) { return t.acei || t.arb || t.arni; });
@@ -1525,23 +1609,24 @@ var ENGINE = (function () {
       ['achei', 'מעכבי כולינאסטראז'], ['alpha1', 'חוסמי alpha-1'], ['mra', 'MRA'], ['xoi', 'מעכבי xanthine oxidase'], ['ari5', '5-ARI'],
       ['da', 'אגוניסטים דופמינרגיים'], ['ndhp', 'verapamil/diltiazem'], ['steroidSys', 'סטרואידים סיסטמיים'], ['ah2', 'אנטיהיסטמינים דור 2'], ['smr', 'מרפי שרירים']];
     /* classes with the same members (e.g. LAMA and LABA in two combination inhalers) share one card */
+    var DUPR = X.mode === 'mid' ? [['PROMPT', '22']] : X.mode === 'young' ? [['כפילות', '']] : [['STOPP', 'A3']];
     var dupl = [], byKey = {};
     CLS.forEach(function (c) {
       var g = L(function (t) { return t[c[0]]; });
       if (g.length < 2) return;
       var isOp = c[0] === 'opioid', la = g.some(function (m) { return m.drug.tags.opioidLA; }), sa = g.some(function (m) { return m.drug.tags.opioidSA; });
-      if (isOp && la && sa && g.length === 2) { add([['STOPP', 'A3']], 'info', 'שני אופיואידים', g, 'כפילות: מקובל רק כאופיואיד ממושך + קצר טווח לכאב פורץ (L3).'); return; }
+      if (isOp && la && sa && g.length === 2) { add(DUPR, 'info', 'שני אופיואידים', g, 'כפילות: מקובל רק כאופיואיד ממושך + קצר טווח לכאב פורץ (L3).'); return; }
       var key = g.map(function (m) { return m.uid; }).sort().join(',');
       if (byKey[key]) { byKey[key].lab.push(c[1]); return; }
       byKey[key] = { g: g, lab: [c[1]], para: c[0] === 'paracetamol' };
       dupl.push(byKey[key]);
     });
     dupl.forEach(function (x) {
-      add([['STOPP', 'A3']], 'amb', 'כפילות: ' + x.lab.join(', '), x.g, x.para ? 'paracetamol בשני תכשירים: לבדוק את המינון היומי הכולל.' : 'שתי תרופות מאותה קבוצה לשימוש קבוע (לא לפי צורך): למצות מונותרפיה לפני הוספה.');
+      add(DUPR, 'amb', 'כפילות: ' + x.lab.join(', '), x.g, x.para ? 'paracetamol בשני תכשירים: לבדוק את המינון היומי הכולל.' : 'שתי תרופות מאותה קבוצה לשימוש קבוע (לא לפי צורך): למצות מונותרפיה לפני הוספה.');
     });
 
     var bbL = L(function (t) { return t.bb; }), nd = L(function (t) { return t.ndhp; });
-    if (bbL.length && nd.length) add([['STOPP', 'B3']], 'red', 'BB + verapamil/diltiazem', bbL.concat(nd), 'סכנת חסם הולכה.');
+    if (bbL.length && nd.length) add(X.mode === 'mid' ? [['PROMPT', '6'], ['STOPP', 'B3']] : [['STOPP', 'B3']], 'red', 'BB + verapamil/diltiazem', bbL.concat(nd), 'סכנת חסם הולכה.');
     var mr = L(function (t) { return t.mra || t.mraNS; }), kr = L(function (t) { return t.acei || t.arb || t.arni || t.ksparing; });
     if (mr.length && kr.length) add([['STOPP', 'B13']], 'amb', 'MRA + ' + nm(kr), mr.concat(kr), 'היפרקלמיה מסוכנת (K מעל 6.0): לנטר אשלגן לפחות כל 6 חודשים.');
     var pd = L(function (t) { return t.pde5; }), ni = L(function (t) { return t.nitrate; });
@@ -1563,8 +1648,12 @@ var ENGINE = (function () {
     var ache = L(function (t) { return t.achei; }), br = L(function (t) { return t.bradyDrug; });
     if (ache.length && br.length) add([['STOPP', 'D18']], C('brady') ? 'red' : 'amb', 'מעכב כולינאסטראז + ' + nm(br), ache.concat(br), 'האטת דופק: סכנת הפרעת הולכה, סינקופה ופציעה.');
     var dop = L(function (t) { return t.ldopa || t.da; }), dbl = L(function (t) { return t.ap || t.metoclopramide || t.antiemeticDA || t.dipCause; });
-    if (dop.length && dbl.length) add([['STOPP', 'D23']], 'amb', 'Levodopa/agonist + חוסם דופמין', dop.concat(dbl), 'אם ה-levodopa או האגוניסט ניתנו בגלל EPS או פרקינסוניזם תרופתי: מפל מרשמים. עדיף לטפל בגורם.');
-    if (op.length && !L(function (t) { return t.lax; }).length) add([['STOPP', 'L2'], ['START', 'K2']], 'red', 'אופיואיד בלי משלשל', op, 'בשימוש קבוע (לא לפי צורך): לצרף משלשל, סכנת עצירות קשה.');
+    if (dop.length && dbl.length) add([['STOPP', 'D23']].concat(X.mode === 'old' && dbl.some(function (m) { return m.drug.tags.ap; }) ? [['ThinkCascades', '3']] : []), 'amb', 'Levodopa/agonist + חוסם דופמין', dop.concat(dbl), 'אם ה-levodopa או האגוניסט ניתנו בגלל EPS או פרקינסוניזם תרופתי: מפל מרשמים. עדיף לטפל בגורם.');
+    var noLax = !L(function (t) { return t.lax; }).length;
+    if (X.mode === 'mid') {
+      var sop = L(function (t) { return t.strongOpioid; });
+      if (sop.length && noLax) add([['PROMPT', '17']], 'amb', 'אופיואיד חזק בלי משלשל', sop, 'בשימוש קבוע (לא לפי צורך): לצרף משלשל, סכנת עצירות קשה.');
+    } else if (op.length && noLax) add([['STOPP', 'L2'], ['START', 'K2']], 'red', 'אופיואיד בלי משלשל', op, 'בשימוש קבוע (לא לפי צורך): לצרף משלשל, סכנת עצירות קשה.');
     var opLA = L(function (t) { return t.opioidLA; });
     if (opLA.length && !L(function (t) { return t.opioidSA; }).length) add([['STOPP', 'L3']], 'info', 'אופיואיד ממושך בלי קצר טווח', opLA, 'אם יש כאב פורץ בינוני-קשה: חסר אופיואיד קצר טווח.');
     /* ---------- interactions outside Beers and STOPP (labels, regulators); the source is named in the text ---------- */
@@ -1572,67 +1661,112 @@ var ENGINE = (function () {
     function byId(arr) { return L(function (t, dd) { return arr.indexOf(dd.id) >= 0; }); }
     function U(arr) { var s = {}; return arr.filter(function (m) { if (s[m.uid]) return false; s[m.uid] = 1; return true; }); }
     function sn(list) { return list.map(function (m) { return m.drug.short; }).join(', '); }
-    function ix(lvl, title, list, x) { add(IX, lvl, title, U(list), x); }
+    function ix(lvl, title, list, x, k) { add([['אינטראקציה', '', k || '']], lvl, title, U(list), x); }
     var clari = byId(['clarithromycin']), macro = byId(['clarithromycin', 'erythromycin']);
     var aceiI = L(function (t) { return t.acei; }), arbI = L(function (t) { return t.arb; }), arniI = L(function (t) { return t.arni; }), aliskI = L(function (t) { return t.aliskiren; });
     var gfr = X.egfr != null ? X.egfr : X.crcl, kvI = X.crcl != null ? X.crcl : X.egfr;
-    if (arniI.length && aceiI.length) ix('red', 'ACEi + Entresto', aceiI.concat(arniI), 'התווית נגד: אנגיואדמה. מתחילים Entresto רק 36 שעות אחרי הפסקת ה-ACEi (עלון Entresto).');
-    if (arniI.length && arbI.length) ix('red', 'ARB + Entresto', arbI.concat(arniI), 'Entresto מכיל valsartan: לא לשלב עם תכשיר נוסף שמכיל ARB (עלון Entresto).');
+    if (arniI.length && aceiI.length) ix('red', 'ACEi + Entresto', aceiI.concat(arniI), 'התווית נגד: אנגיואדמה. מתחילים Entresto רק 36 שעות אחרי הפסקת ה-ACEi (עלון Entresto).', 'entresto');
+    if (arniI.length && arbI.length) ix('red', 'ARB + Entresto', arbI.concat(arniI), 'Entresto מכיל valsartan: לא לשלב עם תכשיר נוסף שמכיל ARB (עלון Entresto).', 'entresto');
     if (aliskI.length && (aceiI.length || arbI.length || arniI.length)) {
       var hardA = C('dm') || (gfr != null && gfr < 60);
-      ix(hardA ? 'red' : 'amb', 'Aliskiren + ' + sn(aceiI.concat(arbI, arniI)), aliskI.concat(aceiI, arbI, arniI), hardA ? 'התווית נגד בסוכרת או ב-eGFR מתחת ל-60 (עלון Rasilez).' : 'חסימה כפולה של RAAS לא מומלצת (EMA): תת-ל״ד, היפרקלמיה ופגיעה כלייתית. בסוכרת או ב-eGFR מתחת ל-60 זו התווית נגד' + (gfr == null ? '; תפקוד כליה לא הוזן' : '') + '.');
+      ix(hardA ? 'red' : 'amb', 'Aliskiren + ' + sn(aceiI.concat(arbI, arniI)), aliskI.concat(aceiI, arbI, arniI), hardA ? 'התווית נגד בסוכרת או ב-eGFR מתחת ל-60 (עלון Rasilez).' : 'חסימה כפולה של RAAS לא מומלצת (EMA): תת-ל״ד, היפרקלמיה ופגיעה כלייתית. בסוכרת או ב-eGFR מתחת ל-60 זו התווית נגד' + (gfr == null ? '; תפקוד כליה לא הוזן' : '') + '.', hardA ? 'rasilez' : 'emaRas+rasilez');
     }
     if (aceiI.length && arbI.length && !out.some(function (c) { return c.t === 'שני חוסמי RAS או RAS + משתן חוסך K'; }))
-      ix('amb', 'ACEi + ARB', aceiI.concat(arbI), 'חסימה כפולה של RAAS לא מומלצת (EMA): תת-ל״ד, היפרקלמיה ופגיעה כלייתית. בנפרופתיה סוכרתית לא לשלב.');
+      ix('amb', 'ACEi + ARB', aceiI.concat(arbI), 'חסימה כפולה של RAAS לא מומלצת (EMA): תת-ל״ד, היפרקלמיה ופגיעה כלייתית. בנפרופתיה סוכרתית לא לשלב.', 'emaRas');
     var simva = byId(['simvastatin']), s20 = byId(['amlodipine', 'amiodarone', 'diltiazem', 'verapamil']);
-    if (simva.length && macro.length) ix('red', 'Simvastatin + ' + sn(macro), simva.concat(macro), 'התווית נגד: מיופתיה ורבדומיוליזיס (MHRA).');
-    if (simva.length && s20.length) ix('amb', 'Simvastatin + ' + sn(s20), simva.concat(s20), 'לא יותר מ-20 מ״ג simvastatin ליום (MHRA).');
+    if (simva.length && macro.length) ix('red', 'Simvastatin + ' + sn(macro), simva.concat(macro), 'התווית נגד: מיופתיה ורבדומיוליזיס (MHRA).', 'mhraSimva');
+    if (simva.length && s20.length) ix('amb', 'Simvastatin + ' + sn(s20), simva.concat(s20), 'לא יותר מ-20 מ״ג simvastatin ליום (MHRA).', 'mhraSimva');
     var colch = byId(['colchicine']);
     if (colch.length) {
-      if (clari.length) ix('red', 'Colchicine + clarithromycin', colch.concat(clari), 'דווחה רעילות קטלנית. ' + (kvI != null && kvI < 60 ? 'בפגיעה כלייתית (' + (X.crcl != null ? 'CrCl ' : 'eGFR ') + r0(kvI) + ') זו התווית נגד' : 'בפגיעה כלייתית או כבדית זו התווית נגד; בלעדיהן מפחיתים מינון לפי העלון') + ' (עלון Colcrys).');
+      if (clari.length) ix('red', 'Colchicine + clarithromycin', colch.concat(clari), 'דווחה רעילות קטלנית. ' + (kvI != null && kvI < 60 ? 'בפגיעה כלייתית (' + (X.crcl != null ? 'CrCl ' : 'eGFR ') + r0(kvI) + ') זו התווית נגד' : 'בפגיעה כלייתית או כבדית זו התווית נגד; בלעדיהן מפחיתים מינון לפי העלון') + ' (עלון Colcrys).', 'colcrys');
       var cMod = byId(['erythromycin', 'verapamil', 'diltiazem']);
-      if (cMod.length) ix('amb', 'Colchicine + ' + sn(cMod), colch.concat(cMod), 'מעכב CYP3A4 בינוני: להפחית מינון colchicine ולעקוב אחר רעילות (עלון Colcrys).');
+      if (cMod.length) ix('amb', 'Colchicine + ' + sn(cMod), colch.concat(cMod), 'מעכב CYP3A4 בינוני: להפחית מינון colchicine ולעקוב אחר רעילות (עלון Colcrys).', 'colcrys');
       var cRan = byId(['ranolazine']);
-      if (cRan.length) { var cImp = kvI != null && kvI < 60; ix(cImp ? 'red' : 'amb', 'Colchicine + ranolazine', colch.concat(cRan), 'ranolazine מעכב P-gp. ' + (cImp ? 'בפגיעה כלייתית זו התווית נגד' : 'להפחית מינון colchicine; בפגיעה כלייתית או כבדית זו התווית נגד') + ' (עלון Colcrys).'); }
+      if (cRan.length) { var cImp = kvI != null && kvI < 60; ix(cImp ? 'red' : 'amb', 'Colchicine + ranolazine', colch.concat(cRan), 'ranolazine מעכב P-gp. ' + (cImp ? 'בפגיעה כלייתית זו התווית נגד' : 'להפחית מינון colchicine; בפגיעה כלייתית או כבדית זו התווית נגד') + ' (עלון Colcrys).', 'colcrys'); }
     }
     var tica = byId(['ticagrelor']), rano = byId(['ranolazine']), drone = byId(['dronedarone']);
-    if (tica.length && clari.length) ix('red', 'Ticagrelor + clarithromycin', tica.concat(clari), 'התווית נגד: מעכב CYP3A4 חזק מעלה מאוד את החשיפה ל-ticagrelor (עלון Brilique).');
-    if (rano.length && clari.length) ix('red', 'Ranolazine + clarithromycin', rano.concat(clari), 'התווית נגד: מעכב CYP3A4 חזק (עלון Ranexa).');
+    if (tica.length && clari.length) ix('red', 'Ticagrelor + clarithromycin', tica.concat(clari), 'התווית נגד: מעכב CYP3A4 חזק מעלה מאוד את החשיפה ל-ticagrelor (עלון Brilique).', 'brilique');
+    if (rano.length && clari.length) ix('red', 'Ranolazine + clarithromycin', rano.concat(clari), 'התווית נגד: מעכב CYP3A4 חזק (עלון Ranexa).', 'ranexa');
     var rMod = byId(['erythromycin', 'diltiazem', 'verapamil']);
-    if (rano.length && rMod.length) ix('amb', 'Ranolazine + ' + sn(rMod), rano.concat(rMod), 'מעכב CYP3A4 בינוני או P-gp: טיטרציה זהירה של ranolazine (עלון Ranexa).');
-    if (drone.length && clari.length) ix('red', 'Dronedarone + clarithromycin', drone.concat(clari), 'התווית נגד: מעכב CYP3A4 חזק (עלון Multaq).');
+    if (rano.length && rMod.length) ix('amb', 'Ranolazine + ' + sn(rMod), rano.concat(rMod), 'מעכב CYP3A4 בינוני או P-gp: טיטרציה זהירה של ranolazine (עלון Ranexa).', 'ranexa');
+    if (drone.length && clari.length) ix('red', 'Dronedarone + clarithromycin', drone.concat(clari), 'התווית נגד: מעכב CYP3A4 חזק (עלון Multaq).', 'multaq');
     var dabi = byId(['dabigatran']);
-    if (drone.length && dabi.length) ix('red', 'Dronedarone + dabigatran', drone.concat(dabi), 'התווית נגד (עלוני Multaq ו-Pradaxa).');
+    if (drone.length && dabi.length) ix('red', 'Dronedarone + dabigatran', drone.concat(dabi), 'התווית נגד (עלוני Multaq ו-Pradaxa).', 'multaq+pradaxa');
     var tiz = byId(['tizanidine']), c1a2 = byId(['ciprofloxacin', 'fluvoxamine']);
-    if (tiz.length && c1a2.length) ix('red', 'Tizanidine + ' + sn(c1a2), tiz.concat(c1a2), 'התווית נגד: עלייה חדה ברמת tizanidine, תת-ל״ד וסדציה.');
+    if (tiz.length && c1a2.length) ix('red', 'Tizanidine + ' + sn(c1a2), tiz.concat(c1a2), 'התווית נגד: עלייה חדה ברמת tizanidine, תת-ל״ד וסדציה (עלון Zanaflex).', 'zanaflex');
     var mtx = byId(['methotrexate']), tmpI = L(function (t) { return t.tmpSmx; });
-    if (mtx.length && tmpI.length) ix('red', 'Methotrexate + TMP-SMX', mtx.concat(tmpI), 'להימנע: דיכוי מח עצם חמור. אם אין ברירה, ספירת דם תכופה לפחות חודשיים (SPS).');
+    if (mtx.length && tmpI.length) ix('red', 'Methotrexate + TMP-SMX', mtx.concat(tmpI), 'להימנע: דיכוי מח עצם חמור. אם אין ברירה, ספירת דם תכופה לפחות חודשיים (SPS).', 'spsMtx');
     var dig = byId(['digoxin']), dUp = byId(['amiodarone', 'dronedarone', 'verapamil', 'clarithromycin', 'erythromycin', 'captopril', 'ranolazine']);
-    if (dig.length && dUp.length) ix('amb', 'Digoxin + ' + sn(dUp), dig.concat(dUp), 'רמת digoxin עולה ביותר מ-50%: למדוד רמה לפני השילוב ולהפחית מינון בכ-30-50% (עלון Lanoxin).');
+    if (dig.length && dUp.length) ix('amb', 'Digoxin + ' + sn(dUp), dig.concat(dUp), 'רמת digoxin עולה ביותר מ-50%: למדוד רמה לפני השילוב ולהפחית מינון בכ-30-50% (עלון Lanoxin).', 'lanoxin');
     var liI = byId(['lithium']);
     if (liI.length) {
       var thzI = L(function (t) { return t.thiazide; }), nsI = L(function (t) { return t.nsaid; });
-      if (thzI.length) ix('amb', 'Lithium + thiazide', liI.concat(thzI), 'עלייה משמעותית ברמת ליתיום, לעתים אל מחוץ לטווח. לנטר רמה; לעתים קרובות מפחיתים מינון (Australian Prescriber).');
-      if (nsI.length) ix('amb', 'Lithium + NSAID', liI.concat(nsI), 'ירידה בהפרשת ליתיום. מומלץ להימנע, בעיקר משימוש קבוע (Australian Prescriber).');
+      if (thzI.length) ix('amb', 'Lithium + thiazide', liI.concat(thzI), 'עלייה משמעותית ברמת ליתיום, לעתים אל מחוץ לטווח. לנטר רמה; לעתים קרובות מפחיתים מינון (Australian Prescriber).', 'malhi');
+      if (nsI.length) ix('amb', 'Lithium + NSAID', liI.concat(nsI), 'ירידה בהפרשת ליתיום. מומלץ להימנע, בעיקר משימוש קבוע (Australian Prescriber).', 'malhi');
     }
     var cloI = byId(['clopidogrel']), oeI = byId(['omeprazole', 'esomeprazole']);
-    if (cloI.length && oeI.length) ix('amb', 'Clopidogrel + ' + sn(oeI), cloI.concat(oeI), 'מורידים את הפעלת clopidogrel. EMA ממליצה לא לשלב; האזהרה לא הורחבה ל-PPI אחרים.');
+    if (cloI.length && oeI.length) add(X.mode === 'mid' ? [['אינטראקציה', '', 'emaClopi'], ['PROMPT', '3']] : [['אינטראקציה', '', 'emaClopi']], 'amb', 'Clopidogrel + ' + sn(oeI), U(cloI.concat(oeI)), 'מורידים את הפעלת clopidogrel. EMA ממליצה לא לשלב; האזהרה לא הורחבה ל-PPI אחרים.');
+    /* PROMPT interactions, shown at every age */
+    var ssV = L(function (t) { return t.ssri; }), vfx = byId(['venlafaxine']);
+    if (ssV.length && vfx.length) add(X.mode === 'mid' ? [['PROMPT', '12']] : IX.concat([['PROMPT', '12']]), 'amb', sn(ssV) + ' + venlafaxine', U(ssV.concat(vfx)), 'שני תכשירים סרוטונרגיים: סיכון לתסמונת סרוטונין. PROMPT ממליץ לא לשלב SSRI עם venlafaxine.');
+    var cbz = byId(['carbamazepine']);
+    if (cbz.length && macro.length) add(X.mode === 'mid' ? [['PROMPT', '16']] : IX.concat([['PROMPT', '16']]), 'amb', 'Carbamazepine + ' + sn(macro), U(cbz.concat(macro)), 'מקרוליד מעכב CYP3A4 ומעלה את רמת carbamazepine: סכנת רעילות. PROMPT ממליץ לא לשלב.');
+    var nsG = L(function (t) { return t.nsaid || t.cox2; }), ssG = L(function (t) { return t.ssri; });
+    if (nsG.length && ssG.length && !L(function (t) { return t.ppi || t.h2ra; }).length) add(X.mode === 'mid' ? [['PROMPT', '21']] : IX.concat([['PROMPT', '21']]), 'red', 'NSAID + ' + sn(ssG) + ' בלי הגנה', U(nsG.concat(ssG)), 'סיכון מוגבר לדימום GI. להוסיף PPI או H2RA, או להימנע מהשילוב.');
     var nsT = L(function (t) { return t.nsaid; }), rasT = L(function (t) { return t.acei || t.arb || t.arni; }), diuT = L(function (t) { return t.loop || t.thiazide || t.ksparing || t.mra; });
-    if (nsT.length && rasT.length && diuT.length) ix('amb', 'NSAID + ACEi/ARB + משתן', nsT.concat(rasT, diuT), 'השילוב המשולש העלה את הסיכון לפגיעה כלייתית חריפה, בעיקר ב-30 הימים הראשונים (BMJ 2013).');
+    if (nsT.length && rasT.length && diuT.length) ix('amb', 'NSAID + ACEi/ARB + משתן', nsT.concat(rasT, diuT), 'השילוב המשולש העלה את הסיכון לפגיעה כלייתית חריפה, בעיקר ב-30 הימים הראשונים (BMJ 2013).', 'lapi');
     var trmI = L(function (t) { return t.tramadol; }), seroI = L(function (t) { return t.ssri || t.snri || t.tca || t.mirtazapine; }), bupI = byId(['bupropion']);
     var maoI = byId(['rasagiline', 'moclobemide']), rasa = byId(['rasagiline']), moclo = byId(['moclobemide']);
-    if (maoI.length >= 2) ix('red', 'שני מעכבי MAO', maoI, 'התווית נגד (עלון Azilect).');
+    if (maoI.length >= 2) ix('red', 'שני מעכבי MAO', maoI, 'התווית נגד (עלון Azilect).', 'azilect');
     var opRas = byId(['pethidine', 'tramadol', 'tramadolER', 'tramadolApap', 'methadone']);
-    if (rasa.length && opRas.length) ix('red', 'Rasagiline + ' + sn(opRas), rasa.concat(opRas), 'התווית נגד: תסמונת סרוטונין ותגובות חמורות (עלון Azilect).');
-    if (moclo.length && trmI.length) ix('red', 'Moclobemide + tramadol', moclo.concat(trmI), 'התווית נגד: tramadol אסור עם מעכבי MAO (עלון tramadol).');
-    if (trmI.length && seroI.length) ix('amb', 'Tramadol + ' + sn(seroI), trmI.concat(seroI), 'סיכון לתסמונת סרוטונין ולפרכוסים. לעקוב, בעיקר בהתחלה ובהעלאת מינון (עלון tramadol).');
-    if (trmI.length && bupI.length) ix('amb', 'Tramadol + bupropion', trmI.concat(bupI), 'הורדת סף הפרכוס (עלון tramadol).');
+    if (rasa.length && opRas.length) ix('red', 'Rasagiline + ' + sn(opRas), rasa.concat(opRas), 'התווית נגד: תסמונת סרוטונין ותגובות חמורות (עלון Azilect של FDA; בעלון האירופי, מבין האופיואידים רק pethidine בהתוויית נגד).', 'azilectUS');
+    if (moclo.length && trmI.length) ix('red', 'Moclobemide + tramadol', moclo.concat(trmI), 'התווית נגד: tramadol אסור עם מעכבי MAO (עלוני Tramadex ו-moclobemide).', 'tramadex+moclo');
+    if (trmI.length && seroI.length) ix('amb', 'Tramadol + ' + sn(seroI), trmI.concat(seroI), 'סיכון לתסמונת סרוטונין ולפרכוסים. לעקוב, בעיקר בהתחלה ובהעלאת מינון (עלון Tramadex).', 'tramadex');
+    if (trmI.length && bupI.length) ix('amb', 'Tramadol + bupropion', trmI.concat(bupI), 'הורדת סף הפרכוס (עלון Tramadex).', 'tramadex');
     var flx = byId(['fluoxetine', 'fluvoxamine']), pse = byId(['clarinase']);
-    if (rasa.length && flx.length) ix('amb', 'Rasagiline + ' + sn(flx), rasa.concat(flx), 'להימנע מהשילוב (עלון Azilect).');
-    if (rasa.length && pse.length) ix('amb', 'Rasagiline + pseudoephedrine', rasa.concat(pse), 'לא מומלץ (עלון Azilect).');
+    if (rasa.length && flx.length) ix('amb', 'Rasagiline + ' + sn(flx), rasa.concat(flx), 'להימנע מהשילוב (עלון Azilect).', 'azilect');
+    if (rasa.length && pse.length) ix('amb', 'Rasagiline + pseudoephedrine', rasa.concat(pse), 'לא מומלץ (עלון Azilect).', 'azilect');
     var mSero = L(function (t) { return t.ssri || t.snri || t.tca; });
-    if (moclo.length && mSero.length) ix('amb', 'Moclobemide + ' + sn(mSero), moclo.concat(mSero), 'סיכון לתסמונת סרוטונין. העלון מחייב זהירות ותקופת שטיפה במעבר מ-SSRI.');
+    if (moclo.length && mSero.length) ix('red', 'Moclobemide + ' + sn(mSero), moclo.concat(mSero), 'התווית נגד לפי סעיף 4.3 בעלון: סיכון לתסמונת סרוטונין. במעבר מ-SSRI נדרשת תקופת שטיפה.', 'moclo');
 
+    return out;
+  }
+
+  /* ---------- ThinkCascades (McCarthy 2022): nine cascades, asked as a question, since the app does not know which drug
+     started first. Order: the five with a positive signal in Ireland (Doherty 2025) first, by aSR, then the rest. ---------- */
+  var CASC = [
+    { n: 1, a: 'חוסם תעלות סידן', e: 'בצקות היקפיות', b: 'משתן', fa: function (t) { return t.dhp || t.ndhp; }, fb: function (t) { return t.loop || t.thiazide; } },
+    { n: 9, a: 'חוסם alpha-1', e: 'תת-לחץ דם אורתוסטטי או סחרחורת', b: 'תרופה לוורטיגו', fa: function (t) { return t.alpha1; }, fb: function (t) { return t.vestSed; } },
+    { n: 6, a: 'SSRI או SNRI', e: 'נדודי שינה', b: 'תרופת שינה', fa: function (t) { return t.ssri || t.snri; }, fb: function (t) { return t.sleepAgent; } },
+    { n: 3, a: 'אנטיפסיכוטי', e: 'תסמינים אקסטרה-פירמידליים', b: 'תרופה אנטי-פרקינסונית', fa: function (t) { return t.ap; }, fb: function (t) { return t.antiPDach || t.ldopa || t.da || t.amantadine; } },
+    { n: 5, a: 'בנזודיאזפין', e: 'אגיטציה פרדוקסלית או אגיטציה של גמילה', b: 'אנטיפסיכוטי', fa: function (t) { return t.bzd; }, fb: function (t) { return t.ap; } },
+    { n: 2, a: 'משתן', e: 'אי-נקיטת שתן', b: 'תרופה לשלפוחית רגיזה', fa: function (t) { return t.loop || t.thiazide; }, fb: function (t) { return t.oabAntimusc || t.mirabegron; } },
+    { n: 4, a: 'בנזודיאזפין', e: 'ירידה קוגניטיבית', b: 'מעכב כולינאסטראז או memantine', fa: function (t) { return t.bzd; }, fb: function (t) { return t.achei || t.memantine; } },
+    { n: 7, a: 'NSAID', e: 'עליית לחץ דם', b: 'נוגד לחץ דם', fa: function (t) { return t.nsaid || t.cox2; }, fb: function (t) { return t.antihtn; } },
+    { n: 8, a: 'אנטיכולינרגי לשלפוחית', e: 'ירידה קוגניטיבית', b: 'מעכב כולינאסטראז או memantine', fa: function (t) { return t.oabAntimusc; }, fb: function (t) { return t.achei || t.memantine; } }
+  ];
+  function cascades(X) {
+    var out = [], meds = X.meds;
+    function L(pred) { return meds.filter(function (m) { return m.drug && pred(m.drug.tags, m.drug); }); }
+    function sn(list) { return list.map(function (m) { return m.drug.short; }).join(', '); }
+    CASC.forEach(function (c) {
+      var A = L(c.fa), B = L(c.fb).filter(function (m) { return A.indexOf(m) < 0; }), notes = [];
+      if (c.n === 3) {
+        if (X.C('parkinson') && A.length && A.every(function (m) { return m.drug.tags.apPDok; })) return;
+        /* 65 and over: STOPP D13 and D23 already flag these pairs, so only amantadine is asked about */
+        if (X.mode === 'old') B = B.filter(function (m) { var t = m.drug.tags; return !(t.antiPDach || t.ldopa || t.da); });
+      }
+      if (!A.length || !B.length) return;
+      if (c.n === 1) {
+        if (B.some(function (m) { return m.drug.tags.thiazide; })) notes.push('thiazide עם CCB נפוץ גם כטיפול מכוון ביתר לחץ דם.');
+        if (X.hf && B.some(function (m) { return m.drug.tags.loop; })) notes.push('סומנה אי-ספיקת לב, ולכן ייתכן שה-loop ניתן בשבילה.');
+      }
+      if (c.n === 7 && X.C('htn')) notes.push('סומן יתר לחץ דם: לבדוק אם קדם ל-NSAID.');
+      var uids = A.concat(B).map(function (m) { return m.uid; });
+      out.push({ n: c.n, key: 'k' + c.n + ':' + uids.slice().sort(function (x, y) { return x - y; }).join(','), t: c.a + ' ← ' + c.e + ' ← ' + c.b,
+        q: 'האם ' + sn(B) + (B.length > 1 ? ' נוספו' : ' נוסף') + ' אחרי ' + sn(A) + ', בגלל ' + c.e + '?',
+        fix: 'לטפל בגורם: להפחית, להחליף או להפסיק את ' + sn(A) + ', ואז להעריך מחדש את הצורך ב-' + sn(B) + '.', notes: notes, meds: uids });
+    });
     return out;
   }
 
@@ -1690,6 +1824,15 @@ var ENGINE = (function () {
     return o;
   }
 
+  /* where a finding shows: 'old' = 65 and over only, 'mid' = 45-64 only, 'all' = every age */
+  function scopeOf(src, ref) {
+    if (src === 'PROMPT') return 'mid';
+    if (src === 'Beers') return ref === 'T5' || ref === 'T6' ? 'all' : 'old';
+    if (src === 'STOPP') return /^E\d/.test(ref) || ref === 'A3' || ref === 'M1' ? 'all' : 'old';
+    if (src === 'START') return 'old';
+    return 'all';
+  }
+
   /* ---------- main ---------- */
   function evaluate(p, meds) {
     var rn = renal(p);
@@ -1723,16 +1866,31 @@ var ENGINE = (function () {
     X.acb = { total: tot, def: def, pos: pos, items: items, unl: unlN, label: unlN.length ? (tot ? '≥' + tot : '?') : String(tot) };
     X.hf = X.C('hfref') || X.C('hfpef');
     X.ascvd = X.C('cad') || X.C('cvd') || X.C('pad');
+    /* age mode: 65+ (or age not entered) Beers and STOPP/START; 45-64 PROMPT; under 45 only the checks that do not depend on age */
+    var mode = !(p.age > 0) || p.age >= 65 ? 'old' : p.age >= 45 ? 'mid' : 'young';
+    X.mode = mode;
     var per = meds.map(function (m) {
       if (!m.drug) return { uid: m.uid, f: [{ src: 'מידע', ref: '', lvl: 'info', x: 'לא נמצא במאגר, ולכן לא נבדק מול הקריטריונים.' }], alt: [], max: 1 };
-      var r = drugFindings(m.drug, X); r.uid = m.uid; return r;
+      var r = drugFindings(m.drug, X), inR = [], oor = [];
+      r.f.forEach(function (f) { var sc = scopeOf(f.src, f.ref); (sc === 'all' || sc === mode ? inR : oor).push(f); });
+      r.f = inR; r.oor = oor;
+      r.max = inR.reduce(function (mx, x) { return Math.max(mx, LV[x.lvl]); }, -1);
+      r.uid = m.uid; return r;
     });
-    var cb = combos(X), st = start(X);
+    var cb = combos(X), st = start(X), stOor = [];
+    if (mode !== 'old') {
+      stOor = st; st = [];
+      if (!X.C('eol') && X.H('steroidSys') && !X.H('osteoTx')) {
+        var p10 = { src: 'PROMPT', ref: '10', t: 'ביספוספונט', x: 'סטרואיד פומי ממושך: אם ניתן יותר מ-3 חודשים, להוסיף ביספוספונט.' };
+        if (mode === 'mid') st.push(p10); else stOor.push(p10);
+      }
+    }
+    var cs = cascades(X);
     var cnt = { red: 0, amb: 0 };
     per.forEach(function (r) { if (r.max === 3) cnt.red++; else if (r.max === 2) cnt.amb++; });
     var achB = ds.filter(function (d) { return d.tags.ach; }).length;
     var cnsN = ds.filter(function (d) { return d.tags.cns3; }).length;
-    return { renal: rn, per: per, combos: cb, start: st, cnt: cnt, achB: achB, cns: cnsN, n: meds.length, acb: X.acb, gabs: X.gabs };
+    return { renal: rn, per: per, combos: cb, start: st, cnt: cnt, achB: achB, cns: cnsN, n: meds.length, acb: X.acb, gabs: X.gabs, mode: mode, startOor: stOor, casc: cs };
   }
 
   return { build: build, search: search, renal: renal, evaluate: evaluate, byId: function (id) { return BY_ID[id]; }, all: function () { return DRUGS; }, LV: LV };
@@ -1782,13 +1940,24 @@ var CONDS = [
   ['hypoNa', 'Na מתחת ל-130', 'מעבדה'], ['hyperK', 'K מעל 5.5', 'מעבדה'], ['hypoK', 'K מתחת ל-3.0', 'מעבדה'], ['hyperCa', 'Ca מתוקן מעל 10.6 mg/dL', 'מעבדה']
 ];
 var CLABEL = {}; CONDS.forEach(function (c) { CLABEL[c[0]] = c[1]; });
+/* the main conditions, in three short groups so they are quick to scan during a visit */
+var MAIN_GRP = [
+  ['גריאטריה, נוירולוגיה ונפש', ['falls', 'dementia', 'delirium', 'parkinson', 'depression', 'frail', 'eol']],
+  ['לב וכלי דם', ['af', 'hfref', 'hfpef', 'cad', 'cvd', 'pad', 'htn']],
+  ['כללי ומטבולי', ['dm', 'osteo', 'pud', 'constipation', 'bph', 'ui', 'copd']]
+];
 var DEC = [['cont', 'המשך'], ['reduce', 'הפחתה'], ['switch', 'החלפה'], ['stop', 'הפסקה']];
 var DECL = {}; DEC.forEach(function (d) { DECL[d[0]] = d[1]; });
 var EXAMPLE = {
   p: { age: 84, sex: 'F', wt: 58, cr: 1.2, egfrLab: null, cond: { falls: 1, af: 1, osteo: 1, htn: 1, ui: 1, constipation: 1 } },
   meds: [['brotizolam', 'Bondormin'], ['amitriptyline', 'Elatrol'], ['oxybutynin', 'Novitropan'], ['omeprazole', 'Omepradex'], ['aspirinLow', 'Micropirin'], ['rivaroxaban', 'Xarelto'], ['tramadol', 'Tramadex'], ['bisoprolol', 'Cardiloc'], ['metamizole', 'Optalgin'], ['hctz', 'Disothiazide']]
 };
-var state = { p: { age: null, sex: '', wt: null, cr: null, egfrLab: null, cond: {} }, meds: [], dec: {}, example: false, collapsed: false, nextUid: 1 };
+/* a second example for ages 45-64 (PROMPT, cascade questions) */
+var EXAMPLE2 = {
+  p: { age: 56, sex: 'M', wt: 84, cr: 1.0, egfrLab: null, cond: { htn: 1, depression: 1 } },
+  meds: [['amlodipine', 'Norvasc'], ['furosemide', 'Fusid'], ['naproxen', 'Naxyn'], ['citalopram', 'Recital'], ['zolpidem', 'Stilnox'], ['percocet', 'Percocet'], ['paracetamol', 'Acamol']]
+};
+var state = { p: { age: null, sex: '', wt: null, cr: null, egfrLab: null, cond: {} }, meds: [], dec: {}, casc: {}, example: false, collapsed: false, nextUid: 1 };
 var last = null, IDLE = 40 * 60 * 1000, lastAct = Date.now();
 
 /* ---------- toast ---------- */
@@ -1805,13 +1974,21 @@ function toast(msg, undo) {
   el.classList.add('show'); clearTimeout(tTimer);
   tTimer = setTimeout(function () { el.classList.remove('show', 'has-act'); }, undo ? 5000 : 2200);
 }
-function snap() { return JSON.parse(JSON.stringify({ p: state.p, meds: state.meds, dec: state.dec, example: state.example, collapsed: state.collapsed, nextUid: state.nextUid })); }
-function restore(s) { state.p = s.p; state.meds = s.meds; state.dec = s.dec || {}; state.example = !!s.example; state.collapsed = !!s.collapsed; state.nextUid = s.nextUid || 1; writePatient(); render(); }
+function snap() { return JSON.parse(JSON.stringify({ p: state.p, meds: state.meds, dec: state.dec, casc: state.casc, example: state.example, collapsed: state.collapsed, nextUid: state.nextUid })); }
+function restore(s) { state.p = s.p; state.meds = s.meds; state.dec = s.dec || {}; state.casc = s.casc || {}; state.example = s.example || false; state.collapsed = !!s.collapsed; state.nextUid = s.nextUid || 1; writePatient(); render(); }
 
 /* ---------- conditions UI ---------- */
 function chip(c) { return '<input type="checkbox" id="c_' + c[0] + '" data-c="' + c[0] + '"><label for="c_' + c[0] + '"><span>' + bidi(c[1]) + '</span></label>'; }
 (function buildConds() {
-  $('condMain').innerHTML = CONDS.filter(function (c) { return !c[2]; }).map(chip).join('');
+  var byK = {}; CONDS.forEach(function (c) { byK[c[0]] = c; });
+  var placed = [];
+  var mainHtml = MAIN_GRP.map(function (g) {
+    var ks = g[1].filter(function (k) { return byK[k] && !byK[k][2]; }); placed = placed.concat(ks);
+    return '<p class="grp-t">' + esc(g[0]) + '</p><div class="chips">' + ks.map(function (k) { return chip(byK[k]); }).join('') + '</div>';
+  }).join('');
+  var rest = CONDS.filter(function (c) { return !c[2] && placed.indexOf(c[0]) < 0; });
+  if (rest.length) mainHtml += '<div class="chips">' + rest.map(chip).join('') + '</div>';
+  $('condMain').innerHTML = mainHtml;
   var groups = uniq(CONDS.filter(function (c) { return c[2]; }).map(function (c) { return c[2]; }));
   $('condMore').innerHTML = groups.map(function (g) {
     return '<p class="grp-t">' + esc(g) + '</p><div class="chips">' + CONDS.filter(function (c) { return c[2] === g; }).map(chip).join('') + '</div>';
@@ -1900,10 +2077,60 @@ $('quick').addEventListener('click', function (e) {
 });
 
 /* ---------- rendering ---------- */
-var SRC_ORDER = { Beers: 0, STOPP: 1, START: 2 };
-function pill(src, ref) {
-  var cls = src === 'Beers' ? 'p-Beers' : src === 'STOPP' ? 'p-STOPP' : src === 'START' ? 'p-START' : src === 'ACB' ? 'p-ACB' : src === 'GABS' ? 'p-GABS' : src === 'עלון' || src === 'אינטראקציה' ? 'p-LBL' : 'p-x';
-  return '<span class="pill ' + cls + '">' + bidi(src + (ref ? ' ' + ref : '')) + '</span>';
+var SRC_ORDER = { PROMPT: 0, Beers: 1, STOPP: 2, START: 3 };
+var MODE = 'old';
+/* where each source code links: the article or table the criterion was taken from */
+var SRCURL = {
+  Beers: ['https://pmc.ncbi.nlm.nih.gov/articles/PMC12478568/', 'AGS Beers Criteria 2023'],
+  BeersT6: ['https://health.hawaii.gov/docd/files/2024/08/AGS-Beers-Criteria-2023.pdf', 'AGS Beers Criteria 2023, טבלה 6'],
+  STOPP: ['https://pmc.ncbi.nlm.nih.gov/articles/PMC10447584/', 'STOPP/START v3, O\u2019Mahony 2023'],
+  START: ['https://pmc.ncbi.nlm.nih.gov/articles/PMC10447584/', 'STOPP/START v3, O\u2019Mahony 2023'],
+  PROMPT: ['https://pmc.ncbi.nlm.nih.gov/articles/PMC4229620/', 'PROMPT, Cooper 2014, טבלה 4'],
+  ThinkCascades: ['https://pmc.ncbi.nlm.nih.gov/articles/PMC9477172/', 'ThinkCascades, McCarthy 2022'],
+  ACB: ['https://www.hii.iu.edu/resources/anticholinergic-cognitive-burden-scale.pdf', 'ACB, Regenstrief 2012'],
+  GABS: ['https://link.springer.com/article/10.1186/s12877-018-0929-6', 'GABS, Kiesel 2018, Table 4'],
+  AGS2025: ['https://aging.rush.edu/wp-content/uploads/2025/09/J-American-Geriatrics-Society-2025-Alternative-Treatments-to-Selected-Medications-in-the-2023-American-Geriatrics.pdf', 'AGS 2025, חלופות'],
+  BJGP2021: ['https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8136579/', 'BJGP 2021']
+};
+/* interaction and label sources, each opened and checked: [link, name on the tag, full name] */
+var IXSRC = {
+  entresto: ['https://medic.co.il/drug/entresto/', 'עלון Entresto', 'Entresto, העלון הישראלי (medic.co.il)'],
+  emaRas: ['https://www.ema.europa.eu/en/medicines/human/referrals/renin-angiotensin-system-ras-acting-agents', 'EMA 2014', 'EMA, הגבלת שילוב תרופות שפועלות על RAS, 2014'],
+  rasilez: ['https://www.ema.europa.eu/en/documents/product-information/rasilez-epar-product-information_en.pdf', 'עלון Rasilez', 'Rasilez, SmPC אירופי'],
+  mhraSimva: ['https://www.gov.uk/drug-safety-update/simvastatin-updated-advice-on-drug-interactions', 'MHRA 2012', 'MHRA Drug Safety Update, simvastatin, אוגוסט 2012'],
+  colcrys: ['https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/022352s022lbl.pdf', 'עלון Colcrys', 'Colcrys, עלון FDA'],
+  brilique: ['https://www.ema.europa.eu/en/medicines/human/EPAR/brilique', 'עלון Brilique', 'Brilique, EPAR אירופי'],
+  ranexa: ['https://www.ema.europa.eu/en/documents/product-information/ranexa-epar-product-information_en.pdf', 'עלון Ranexa', 'Ranexa, SmPC אירופי'],
+  multaq: ['https://www.ema.europa.eu/en/documents/product-information/multaq-epar-product-information_en.pdf', 'עלון Multaq', 'Multaq, SmPC אירופי'],
+  pradaxa: ['https://www.ema.europa.eu/en/documents/product-information/pradaxa-epar-product-information_en.pdf', 'עלון Pradaxa', 'Pradaxa, SmPC אירופי'],
+  eliquis: ['https://www.ema.europa.eu/en/documents/product-information/eliquis-epar-product-information_en.pdf', 'עלון Eliquis', 'Eliquis, SmPC אירופי'],
+  xarelto: ['https://medic.co.il/drug/xarelto-15-mg/', 'עלון Xarelto', 'Xarelto, העלון הישראלי (medic.co.il)'],
+  lixiana: ['https://medic.co.il/lixiana', 'עלון Lixiana', 'Lixiana, העלון הישראלי (medic.co.il)'],
+  zanaflex: ['https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=043d9e51-bfa2-4add-9058-5ece332f7e99', 'עלון Zanaflex', 'Zanaflex, עלון FDA (DailyMed)'],
+  spsMtx: ['https://www.sps.nhs.uk/articles/managing-interactions-with-methotrexate/', 'SPS', 'SPS, ניהול אינטראקציות עם methotrexate'],
+  lanoxin: ['https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d91e3646-4c63-4512-ab22-db39c085c4dc', 'עלון Lanoxin', 'Lanoxin, עלון FDA (DailyMed)'],
+  malhi: ['https://pmc.ncbi.nlm.nih.gov/articles/PMC7358048/', 'Malhi 2020', 'Malhi ואחרים, Lithium therapy and its interactions, Aust Prescr 2020'],
+  lapi: ['https://pmc.ncbi.nlm.nih.gov/articles/PMC3541472/', 'Lapi 2013', 'Lapi ואחרים, BMJ 2013;346:e8525'],
+  azilect: ['https://www.ema.europa.eu/en/documents/product-information/azilect-epar-product-information_en.pdf', 'עלון Azilect', 'Azilect, SmPC אירופי'],
+  azilectUS: ['https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a40d0e73-3f9f-4b01-979d-402c9cdaeb60', 'עלון Azilect (FDA)', 'Azilect, עלון FDA (DailyMed)'],
+  tramadex: ['https://medic.co.il/drug/tramadex/', 'עלון Tramadex', 'Tramadex, העלון הישראלי (medic.co.il)'],
+  moclo: ['https://www.medicines.org.uk/emc/product/7295/smpc', 'עלון moclobemide', 'Moclobemide 150 mg (Sandoz), SmPC בריטי (emc)'],
+  emaClopi: ['https://www.ema.europa.eu/en/news/public-statement-interaction-between-clopidogrel-and-proton-pump-inhibitors', 'EMA 2010', 'EMA, clopidogrel ו-PPI, הודעה ציבורית 2010'],
+  celebrex: ['https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2d6675e4-5859-4be2-8037-a20ce9f707aa', 'עלון Celebrex', 'Celebrex, עלון FDA (DailyMed)'],
+  arcoxia: ['https://medic.co.il/drug/arcoxia-30-mg/', 'עלון Arcoxia', 'Arcoxia, העלון הישראלי (medic.co.il)']
+};
+/* the label layer (DOAC dose, renal contraindication) cites the drug's own label */
+var LBLKEY = { apixaban: 'eliquis', rivaroxaban: 'xarelto', edoxaban: 'lixiana', dabigatran: 'pradaxa', ranolazine: 'ranexa', dronedarone: 'multaq' };
+function srcA(key, label) {
+  var u = SRCURL[key];
+  return u ? '<a class="srcl" href="' + u[0] + '" target="_blank" rel="noopener" title="' + esc(u[1]) + '">' + bidi(label) + '</a>' : bidi(label);
+}
+function pill(src, ref, k) {
+  var cls = src === 'Beers' ? 'p-Beers' : src === 'STOPP' ? 'p-STOPP' : src === 'START' ? 'p-START' : src === 'PROMPT' ? 'p-PROMPT' : src === 'ThinkCascades' ? 'p-CASC' : src === 'ACB' ? 'p-ACB' : src === 'GABS' ? 'p-GABS' : src === 'עלון' || src === 'אינטראקציה' ? 'p-LBL' : 'p-x';
+  var ks = k ? String(k).split('+').filter(function (y) { return IXSRC[y]; }) : [];
+  if (ks.length) return ks.map(function (y) { var w = IXSRC[y]; return '<a class="pill lnk ' + cls + '" href="' + w[0] + '" target="_blank" rel="noopener" title="' + esc('מקור: ' + w[2]) + '">' + bidi(w[1]) + '</a>'; }).join('');
+  var u = SRCURL[src === 'Beers' && ref === 'T6' ? 'BeersT6' : src], tx = bidi(src + (ref ? ' ' + ref : ''));
+  return u ? '<a class="pill lnk ' + cls + '" href="' + u[0] + '" target="_blank" rel="noopener" title="' + esc('מקור: ' + u[1]) + '">' + tx + '</a>' : '<span class="pill ' + cls + '">' + tx + '</span>';
 }
 var CHEV = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 function sevBadge(max) {
@@ -1913,10 +2140,11 @@ function sevBadge(max) {
   return '<span class="sev ' + cls + '" role="img" aria-label="' + lab + '">' + tx + '</span>';
 }
 function codesLine(f) {
-  var B = [], S = [];
-  f.forEach(function (x) { if (x.src === 'Beers' && x.lvl !== 'ok') B.push(x.ref); if (x.src === 'STOPP') S.push(x.ref); });
+  var B = [], S = [], P = [];
+  f.forEach(function (x) { if (x.src === 'Beers' && x.lvl !== 'ok') B.push(x.ref); if (x.src === 'STOPP') S.push(x.ref); if (x.src === 'PROMPT') P.push(x.ref); });
   var parts = [];
   var nat = function (x, y) { return String(x).localeCompare(String(y), 'en', { numeric: true }); };
+  if (P.length) parts.push('PROMPT ' + uniq(P).sort(nat).join(', '));
   if (B.length) parts.push('Beers ' + uniq(B).sort(nat).join(', '));
   if (S.length) parts.push('STOPP ' + uniq(S).sort(nat).join(', '));
   if (f.some(function (x) { return x.src === 'עלון'; })) parts.push('עלון');
@@ -1956,13 +2184,14 @@ function topFinding(f) {
   })[0];
 }
 function statusWord(m, r) {
-  return r.max === 3 ? 'להפסיק או להחליף' : r.max === 2 ? 'להתאים או לנטר' : r.max === 1 ? 'מידע' : r.max === 0 ? 'התוויה נראית תקינה' : m.drug ? 'לא נמצא קריטריון' : 'לא במאגר';
+  if (r.max < 0 && r.oor && r.oor.length) return 'ממצאים רק מחוץ לטווח הגיל';
+  return r.max === 3 ? 'שינוי נדרש' : r.max === 2 ? 'להתאים מינון או לנטר' : r.max === 1 ? 'מידע' : r.max === 0 ? 'התוויה נראית תקינה' : m.drug ? 'לא נמצא קריטריון' : 'לא במאגר';
 }
 function drugRow(m, r, slim) {
   var d = m.drug, dec = state.dec[m.uid], top = topFinding(r.f);
   var sig = r.f.filter(function (x) { return x.lvl === 'red' || x.lvl === 'amb'; }).length;
   var why = slim ? statusWord(m, r) : top ? top.x : (d && d.note ? d.note : statusWord(m, r));
-  var more = !slim && sig > 1 ? '<span class="mn">ועוד ' + (sig - 1) + ' ממצאים</span>' : '';
+  var more = !slim && sig > 1 ? '<span class="mn">' + (sig === 2 ? 'ועוד ממצא אחד' : 'ועוד ' + (sig - 1) + ' ממצאים') + '</span>' : '';
   return '<button type="button" class="frow' + (slim ? ' slim' : '') + '" data-open="m' + m.uid + '">' + sevBadge(r.max) +
     '<span class="main"><span class="t">' + medTitle(m) + '</span><span class="why' + (slim ? ' w' + r.max : '') + '">' + bidi(why) + '</span>' + more + '</span>' +
     (dec ? '<span class="dec">' + DECL[dec] + '</span>' : '') + CHEVL + '</button>';
@@ -1986,20 +2215,49 @@ function decRow(uid, big) {
 function drugBody(m, r, combos, big) {
   var d = m.drug, body = '';
   body += sortF(r.f).map(function (x) {
-    return '<p class="fi l-' + x.lvl + '"><span class="dot"></span><span class="txt">' + pill(x.src, x.ref) + bidi(x.x) + '</span></p>';
+    return '<p class="fi l-' + x.lvl + '"><span class="dot"></span><span class="txt">' + pill(x.src, x.ref, x.src === 'עלון' && d ? LBLKEY[d.id] : '') + bidi(x.x) + '</span></p>';
   }).join('');
   if (d) body += acbLine(d) + gabsLine(d);
   if (d && d.note) body += '<p class="note">' + bidi(d.note) + '</p>';
-  if (!r.f.length && !(d && d.note)) body += '<p class="note">לא נמצא קריטריון Beers או STOPP לתרופה זו במצבים שסומנו.</p>';
+  if (r.oor && r.oor.length) body += '<p class="oor-h">מחוץ לטווח הגיל, לידיעה בלבד:</p>' + sortF(r.oor).map(function (x) {
+    return '<p class="fi l-oor"><span class="dot"></span><span class="txt">' + pill(x.src, x.ref) + bidi(x.x) + '</span></p>';
+  }).join('');
+  if (!r.f.length && !(r.oor && r.oor.length) && !(d && d.note)) body += '<p class="note">' + (MODE === 'old' ? 'לא נמצא קריטריון Beers או STOPP לתרופה זו במצבים שסומנו.' : 'לא נמצא קריטריון לתרופה זו בגיל ובמצבים שסומנו.') + '</p>';
   var inv = combos.map(function (c, i) { return { c: c, i: i }; }).filter(function (x) { return x.c.meds.indexOf(m.uid) >= 0; });
   if (inv.length) body += '<div class="inv"><span class="lbl">שילובים:</span>' + inv.map(function (x) {
     var inner = '<span class="dot2 d' + comboLvl(x.c) + '"></span>' + bidi(x.c.t);
     return big ? '<span class="invi">' + inner + '</span>' : '<button type="button" class="invi" data-open="c' + x.i + '">' + inner + '</button>';
   }).join('') + '</div>';
-  if (r.alt && r.alt.length) body += '<p class="alt"><b>חלופות לפי AGS 2025:</b> ' + r.alt.map(bidi).join(' ') + '</p>';
+  if (r.alt && r.alt.length) body += '<p class="alt"><b>חלופות לפי ' + srcA('AGS2025', 'AGS 2025') + ':</b> ' + r.alt.map(bidi).join(' ') + '</p>';
   body += decRow(m.uid, big);
   if (!big) body += '<button type="button" class="rm" data-rm="' + m.uid + '">הסרה מהרשימה</button>';
   return body;
+}
+function ansRow(key, ans, yes) {
+  return '<div class="decrow" role="group" aria-label="תשובה"><span class="lbl">תשובה:</span><button type="button" data-casc="' + esc(key) + '" data-v="yes" aria-pressed="' + (ans === 'yes') + '">' + yes + '</button>' +
+    '<button type="button" data-casc="' + esc(key) + '" data-v="no" aria-pressed="' + (ans === 'no') + '">לא</button></div>';
+}
+var GENQ = 'האם אחת התרופות נוספה כדי לטפל בתופעת לוואי של אחרת?';
+function cascGroup(cs, n) {
+  if (n < 2) return '';
+  var items = cs.map(function (c) {
+    var ans = state.casc[c.key];
+    return '<div class="qcard' + (ans === 'yes' ? ' yes' : '') + '"><p class="qsrc">' + pill('ThinkCascades', String(c.n)) + '</p><p class="qt">' + bidi(c.t) + '</p><p class="qx">' + bidi(c.q) + '</p>' +
+      c.notes.map(function (t) { return '<p class="note">' + bidi(t) + '</p>'; }).join('') + ansRow(c.key, ans, 'ייתכן') +
+      (ans === 'yes' ? '<p class="alt"><b>המלצה:</b> ' + bidi(c.fix) + '</p>' : '') + '</div>';
+  });
+  var g = state.casc.gen;
+  items.push('<div class="qcard' + (g === 'yes' ? ' yes' : '') + '"><p class="qt">שאלה כללית</p><p class="qx">' + bidi(GENQ) + '</p>' + ansRow('gen', g, 'כן') +
+    (g === 'yes' ? '<p class="alt"><b>המלצה:</b> לטפל בגורם: להפחית, להחליף או להפסיק את התרופה שגרמה לתופעה, ולרשום בסיכום איזו.</p>' : '') + '</div>');
+  var open = cs.filter(function (c) { return !state.casc[c.key]; }).length + (g ? 0 : 1);
+  return '<section class="grp" id="gCasc"><div class="sec-h"><h2>שאלות קסקדה</h2><span class="c">' + (open ? open + ' בלי תשובה' : 'נענו') + '</span></div>' + (MODE !== 'old' ? '<p class="note lead">' + bidi('ThinkCascades פותח לגיל המבוגר. כאן השאלות מוצגות בכל גיל, כי תופעות הלוואי עצמן אינן מוגבלות לגיל.') + '</p>' : '') + '<div class="qlist">' + items.join('') + '</div></section>';
+}
+function oorRow(m, r) {
+  var codes = uniq(r.oor.map(function (x) { return x.src + (x.ref ? ' ' + x.ref : ''); }));
+  return '<button type="button" class="frow slim" data-open="m' + m.uid + '"><span class="sev sev-n" role="img" aria-label="מחוץ לטווח הגיל">–</span><span class="main"><span class="t">' + medTitle(m) + '</span><span class="why">' + bidi(codes.join(', ')) + '</span></span>' + CHEVL + '</button>';
+}
+function oorStartRow(s, i) {
+  return '<button type="button" class="frow slim" data-open="o' + i + '"><span class="sev sev-n" role="img" aria-label="מחוץ לטווח הגיל">+</span><span class="main"><span class="t">' + bidi(s.t) + '</span><span class="why">' + bidi((s.src || 'START') + ' ' + s.ref) + '</span></span>' + CHEVL + '</button>';
 }
 function fmt(v) { return v == null ? '' : String(Math.round(v)); }
 function patientLine(p, rn) {
@@ -2011,7 +2269,16 @@ function patientLine(p, rn) {
   if (rn.crcl != null) a.push('CrCl ' + fmt(rn.crcl)); else if (rn.egfr != null) a.push('eGFR ' + fmt(rn.egfr));
   return a;
 }
-var infoOpen = false, view = 'vInput';
+var infoOpen = false, oorOpen = false, view = 'vInput';
+var SUB = {
+  old: '<span class="nw">Beers 2023</span> · <span class="nw">STOPP/START v3</span><br>למבוגרים מגיל 65 · <span class="nw">כלי עזר בלבד</span>',
+  mid: '<span class="nw">PROMPT</span> · <span class="nw">ThinkCascades</span><br>לגילי 45–64 · <span class="nw">כלי עזר בלבד</span>',
+  young: 'בדיקות שאינן תלויות גיל · <span class="nw">ThinkCascades</span><br>מתחת לגיל 45 · <span class="nw">כלי עזר בלבד</span>'
+};
+var AGEW = {
+  mid: 'גילי 45–64: הכלי מפעיל את PROMPT, שפותח לגיל הזה. Beers ו-STOPP/START נבנו לגיל 65 ומעלה, ולכן הממצאים שלהם לכל תרופה מופיעים בנפרד, בקבוצה המקופלת "מחוץ לטווח הגיל". כפילות, עומס אנטיכולינרגי, אינטראקציות, ספי תפקוד כליה ושאלות קסקדה רצים בכל גיל.',
+  young: 'מתחת לגיל 45 אין סט קריטריונים ייעודי. הכלי מריץ רק בדיקות שאינן תלויות גיל: כפילות, עומס אנטיכולינרגי, אינטראקציות, ספי תפקוד כליה ושאלות קסקדה. ממצאי Beers, STOPP ו-PROMPT מופיעים בקבוצה המקופלת "מחוץ לטווח הגיל".'
+};
 function showView(v) {
   view = v;
   ['vInput', 'vFind', 'vNote'].forEach(function (id) { $(id).hidden = id !== v; });
@@ -2022,10 +2289,15 @@ function render() {
   readPatient();
   var p = state.p;
   var meds = state.meds.map(function (m) { return { uid: m.uid, drug: m.id ? ENGINE.byId(m.id) : null, label: m.label }; });
-  var r = ENGINE.evaluate(p, meds); last = { r: r, meds: meds };
+  var r = ENGINE.evaluate(p, meds); last = { r: r, meds: meds }; MODE = r.mode;
   var rn = r.renal;
   $('exampleNote').hidden = !state.example;
-  $('ageWarn').hidden = !(p.age && p.age < 65);
+  $('exampleNote').innerHTML = '<span>' + bidi(state.example === 2 ? 'מוצגת דוגמה: גבר בן 56 עם 7 תרופות (גילי 45–64, PROMPT). לחיצה על שורה פותחת פרטים.' : 'מוצגת דוגמה: אישה בת 84 עם 10 תרופות. לחיצה על שורה פותחת פרטים.') + '</span>' +
+    '<button type="button" class="ex-clear" data-clear-ex>ניקוי הדוגמה</button>';
+  $('subLine').innerHTML = SUB[r.mode];
+  $('ageWarn').hidden = r.mode === 'old'; $('ageWarn').innerHTML = r.mode === 'old' ? '' : bidi(AGEW[r.mode]);
+  var revOn = r.mode !== 'old' && meds.length >= 4;
+  $('revHint').hidden = !revOn; $('revHint').innerHTML = revOn ? bidi(meds.length + ' תרופות מתחת לגיל 65: מומלצת סקירה מלאה. 4 תרופות קבועות ומעלה הן המנבא החזק ביותר לממצא PROMPT') + ' (' + srcA('BJGP2021', 'BJGP 2021') + ').' : '';
   /* renal line */
   var rl = [];
   if (rn.crcl != null) rl.push('<bdi>CrCl</bdi> <b>' + fmt(rn.crcl) + '</b> <bdi>mL/min</bdi>, לפי <bdi>Cockcroft-Gault</bdi>');
@@ -2043,7 +2315,8 @@ function render() {
   $('moreHint').textContent = moreN ? moreN + ' מסומנים' : 'הוספה';
   /* tab 1: the list as entered, one status word per drug */
   $('medList').innerHTML = meds.length ? meds.map(function (m, i) { return drugRow(m, r.per[i], true); }).join('') : '<div class="empty-start"><p class="empty">אין תרופות ברשימה. הקלידו שם גנרי או מסחרי בשדה החיפוש.</p>' +
-    '<button type="button" class="btn btn-line" data-example>לראות דוגמה: אישה בת 84 עם 10 תרופות</button></div>';
+    '<button type="button" class="btn btn-line" data-example="1">דוגמה לגיל 65 ומעלה: אישה בת 84 עם 10 תרופות</button>' +
+    '<button type="button" class="btn btn-line" data-example="2">דוגמה לגילי 45–64: גבר בן 56 עם 7 תרופות</button></div>';
   $('medCount').textContent = meds.length ? meds.length + ' תרופות' + (meds.length >= 10 ? ', 10 ומעלה' : meds.length >= 5 ? ', 5 ומעלה' : '') : '';
   /* tab 2: findings grouped by what to do */
   $('ctxLine').innerHTML = '<span class="pt-who">' + (head.length ? '<b>' + bidi(head.join(', ')) + '</b>' : '<b>נתוני מטופל חסרים</b>') + ' · ' + meds.length + ' תרופות</span>' + EDIT_SVG;
@@ -2059,27 +2332,42 @@ function render() {
   if (!meds.length) html = '<p class="empty panel">אין תרופות. מוסיפים בלשונית "מטופל ותרופות".</p>';
   else {
     if (!G.red.length && !G.amb.length) html += '<p class="okline panel">לא נמצאו ממצאים שמחייבים שינוי.</p>';
-    html += grp('gRed', 'להפסיק או להחליף', G.red.length, G.red);
+    html += grp('gRed', 'שינוי נדרש', G.red.length, G.red);
     html += grp('gAmb', 'להתאים מינון או לנטר', G.amb.length, G.amb);
-    html += eol ? '<p class="empty panel">סומן סוף חיים: START לא חל בטיפול פליאטיבי.</p>' : grp('gStart', 'לשקול להוסיף', 'START', r.start.map(startRow));
+    if (eol) html += '<p class="empty panel">סומן סוף חיים: START לא חל בטיפול פליאטיבי.</p>';
+    else {
+      var stMain = [], stVac = [];
+      r.start.forEach(function (s, i) { (s.ref === 'L1–L4' ? stVac : stMain).push(startRow(s, i)); });
+      if (stMain.length || stVac.length) html += '<section class="grp" id="gStart"><div class="sec-h"><h2>לשקול להוסיף</h2><span class="c">' + (stMain.length || '') + '</span></div>' +
+        (stMain.length ? '<div class="list">' + stMain.join('') + '</div>' : '') +
+        (stVac.length ? '<p class="grp-t vac-h">תזכורת כללית, לא נספרת בסיכום</p><div class="list">' + stVac.join('') + '</div>' : '') + '</section>';
+    }
+    html += cascGroup(r.casc, meds.length);
     if (G.info.length) html += '<details class="grp ginfo" id="gInfo"' + (infoOpen ? ' open' : '') + '><summary><span class="gi-t">מידע ותרופות בלי ממצא</span><span class="c">' + G.info.length + '</span>' + CHEV + '</summary><div class="list">' + G.info.join('') + '</div></details>';
+    var oorR = rows.filter(function (x) { return x.r.oor && x.r.oor.length; });
+    var oorS = r.startOor.map(function (s, i) { return { s: s, i: i }; }).filter(function (x) { return x.s.ref !== 'L1–L4'; });
+    var nOor = oorR.reduce(function (a, x) { return a + x.r.oor.length; }, 0) + oorS.length;
+    if (r.mode !== 'old' && nOor) html += '<details class="grp ginfo" id="gOor"' + (oorOpen ? ' open' : '') + '><summary><span class="gi-t">מחוץ לטווח הגיל</span><span class="c">' + nOor + '</span>' + CHEV + '</summary>' +
+      '<p class="note lead">' + bidi(r.mode === 'mid' ? 'Beers ו-STOPP/START נבנו לגיל 65 ומעלה. לידיעה בלבד; לא נספרים בסיכום.' : 'Beers ו-STOPP/START נבנו לגיל 65 ומעלה, ו-PROMPT לגילי 45–64. לידיעה בלבד; לא נספרים בסיכום.') + '</p>' +
+      '<div class="list">' + oorR.map(function (x) { return oorRow(x.m, x.r); }).join('') + oorS.map(function (x) { return oorStartRow(x.s, x.i); }).join('') + '</div></details>';
     html += '<p class="aidline">הממצאים הם הצעות לבדיקה, לא הוראות טיפול. ההחלטה בידי הרופא המטפל.</p>';
   }
   $('groups').innerHTML = html;
   var nRed = r.cnt.red + r.combos.filter(function (c) { return c.lvl === 'red'; }).length;
   var nAmb = r.cnt.amb + r.combos.filter(function (c) { return c.lvl === 'amb'; }).length;
-  var cells = [['gRed', nRed, 'להפסיק או להחליף', 's-red'], ['gAmb', nAmb, 'להתאים או לנטר', 's-amb'], ['gStart', nStart, 'לשקול להוסיף', 's-start']];
+  var cells = [['gRed', nRed, 'שינוי נדרש', 's-red'], ['gAmb', nAmb, 'להתאים מינון או לנטר', 's-amb'], ['gStart', nStart, 'לשקול להוסיף', 's-start']];
   $('sum').innerHTML = cells.map(function (c) { return '<button type="button" class="' + c[3] + '" data-go="' + c[0] + '"' + (c[1] ? '' : ' disabled') + '><span class="n">' + esc(c[1]) + '</span><span class="l">' + c[2] + '</span></button>'; }).join('');
   var mt = [];
-  if (rn.crcl != null) mt.push('<bdi>CrCl</bdi> <b>' + fmt(rn.crcl) + '</b>');
-  if (rn.egfr != null) mt.push('<bdi>eGFR</bdi> <b>' + fmt(rn.egfr) + '</b>');
+  if (rn.crcl != null) mt.push('<bdi dir="ltr" class="mtp">CrCl <b>' + fmt(rn.crcl) + '</b></bdi>');
+  if (rn.egfr != null) mt.push('<bdi dir="ltr" class="mtp">eGFR <b>' + fmt(rn.egfr) + '</b></bdi>');
   if (!mt.length) mt.push('תפקוד כליה לא הוזן');
-  mt.push('<bdi>ACB</bdi> <b><bdi>' + esc(r.acb.label) + '</bdi></b>');
-  mt.push('<bdi>GABS</bdi> <b><bdi>' + esc(r.gabs.label) + '</bdi></b>');
+  mt.push('<bdi dir="ltr" class="mtp">ACB <b>' + esc(r.acb.label) + '</b></bdi>');
+  mt.push('<bdi dir="ltr" class="mtp">GABS <b>' + esc(r.gabs.label) + '</b></bdi>');
   $('meta').innerHTML = mt.join(' · ');
   var nRev = r.cnt.red + r.cnt.amb;
   $('reviewBtn').hidden = !nRev;
-  $('reviewBtn').textContent = 'סקירה תרופה אחר תרופה (' + nRev + ')';
+  $('reviewBtn').textContent = 'סקירה תרופה אחר תרופה (' + nRev + ' עם ממצאים)';
+  $('toFind').disabled = !meds.length;
   $('nMeds').textContent = meds.length ? String(meds.length) : '';
   $('tbN').textContent = String(nRed); $('tbN').hidden = !nRed;
   renderQuick();
@@ -2091,7 +2379,8 @@ function render() {
 /* ---------- note for the record ---------- */
 function buildNote(p, r, meds, full) {
   var L = [], rn = r.renal, d = new Date();
-  L.push('סקירת תרופות לפי Beers 2023 ו-STOPP/START v3 (' + d.toLocaleDateString('he-IL') + ')');
+  var TTL = { old: 'סקירת תרופות לפי Beers 2023 ו-STOPP/START v3', mid: 'סקירת תרופות לפי PROMPT (גילי 45–64), ThinkCascades ובדיקות שאינן תלויות גיל', young: 'סקירת תרופות: בדיקות שאינן תלויות גיל ו-ThinkCascades' };
+  L.push(TTL[r.mode] + ' (' + d.toLocaleDateString('he-IL') + ')');
   var h = [];
   if (p.sex || p.age) h.push((p.sex === 'F' ? 'אישה' : p.sex === 'M' ? 'גבר' : 'מטופל/ת') + (p.age ? ' בגיל ' + p.age : ''));
   if (rn.crcl != null) h.push('CrCl ' + fmt(rn.crcl) + ' mL/min (Cockcroft-Gault)');
@@ -2119,8 +2408,17 @@ function buildNote(p, r, meds, full) {
     L.push(''); L.push('שילובים:');
     r.combos.forEach(function (c) { L.push('- ' + c.t + ' (' + c.refs.map(function (x) { return x[1] ? x.join(' ') : x[0]; }).join(', ') + ')' + (full ? ': ' + c.x : '')); });
   }
+  var cy = r.casc.filter(function (c) { return state.casc[c.key] === 'yes'; }), cOpen = r.casc.filter(function (c) { return !state.casc[c.key]; }).length;
+  if (cy.length || state.casc.gen === 'yes') {
+    L.push(''); L.push('קסקדות רישום אפשריות, לפי הרופא:');
+    cy.forEach(function (c) { L.push('- ' + c.t + ' (ThinkCascades ' + c.n + ')' + (full ? ': ' + c.fix : '')); });
+    if (state.casc.gen === 'yes') L.push('- אחת התרופות ניתנה לתופעת לוואי של אחרת.');
+  }
+  if (full && cOpen) L.push('שאלות קסקדה בלי תשובה: ' + cOpen + '.');
   var st = r.start.filter(function (s) { return s.ref !== 'L1–L4'; });
-  if (!p.cond.eol && st.length) { L.push(''); L.push('START, לשקול: ' + st.map(function (s) { return s.t + ' (' + s.ref + ')'; }).join('; ') + '.'); }
+  if (!p.cond.eol && st.length) { L.push(''); L.push((r.mode === 'old' ? 'START, לשקול: ' : 'לשקול להוסיף: ') + st.map(function (s) { return s.t + ' (' + (s.src && s.src !== 'START' ? s.src + ' ' : '') + s.ref + ')'; }).join('; ') + '.'); }
+  var nO = r.per.reduce(function (a, x) { return a + ((x.oor && x.oor.length) || 0); }, 0) + (r.startOor || []).filter(function (s) { return s.ref !== 'L1–L4'; }).length;
+  if (r.mode !== 'old' && nO) { L.push(''); L.push('ממצאי ' + (r.mode === 'young' ? 'Beers, STOPP/START ו-PROMPT' : 'Beers ו-STOPP/START') + ' מחוץ לטווח הגיל לא נכללו (' + nO + ').'); }
   if (clean.length) { L.push(''); L.push('בלי ממצא מהותי: ' + clean.join(', ') + '.'); }
   return L.join('\n');
 }
@@ -2146,7 +2444,7 @@ function renderSheet() {
   } else if (k === 'c') {
     var c = r.combos[n]; if (!c) { closeSheet(); syncModal(); return; }
     t = sevBadge(comboLvl(c)) + '<span class="sh-t"><span class="t">' + bidi(c.t) + '</span></span>';
-    b = '<p class="x">' + c.refs.map(function (x) { return pill(x[0], x[1]); }).join('') + bidi(c.x) + '</p>';
+    b = '<p class="x">' + c.refs.map(function (x) { return pill(x[0], x[1], x[2]); }).join('') + bidi(c.x) + '</p>';
     b += '<div class="inv"><span class="lbl">תרופות:</span>' + c.meds.map(function (u) {
       var j = medAt(u); if (j < 0) return '';
       var mm = meds[j];
@@ -2155,7 +2453,11 @@ function renderSheet() {
   } else if (k === 's') {
     var s = r.start[n]; if (!s) { closeSheet(); syncModal(); return; }
     t = '<span class="sev sev-s">+</span><span class="sh-t"><span class="t">' + bidi(s.t) + '</span></span>';
-    b = '<p class="x">' + pill('START', s.ref) + bidi(s.x) + '</p>';
+    b = '<p class="x">' + pill(s.src || 'START', s.ref) + bidi(s.x) + '</p>';
+  } else if (k === 'o') {
+    var so = r.startOor[n]; if (!so) { closeSheet(); syncModal(); return; }
+    t = '<span class="sev sev-n">+</span><span class="sh-t"><span class="t">' + bidi(so.t) + '</span><span class="b">מחוץ לטווח הגיל, לידיעה בלבד</span></span>';
+    b = '<p class="x">' + pill(so.src || 'START', so.ref) + bidi(so.x) + '</p>';
   }
   $('shTitle').innerHTML = t; $('shBody').innerHTML = b;
 }
@@ -2230,6 +2532,7 @@ $('patient').addEventListener('input', function (e) {
 $('patient').addEventListener('change', function (e) { if (e.target.type !== 'number') { state.example = false; render(); } });
 $('ptSum').addEventListener('click', function () { state.collapsed = false; render(); $('age').focus({ preventScroll: true }); });
 $('ptDone').addEventListener('click', function () { state.collapsed = true; render(); $('q').closest('.panel').scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+function answerCasc(key, v) { state.casc[key] = state.casc[key] === v ? undefined : v; if (!state.casc[key]) delete state.casc[key]; state.example = false; render(); }
 function decide(uid, v) { state.dec[uid] = state.dec[uid] === v ? undefined : v; if (!state.dec[uid]) delete state.dec[uid]; state.example = false; render(); }
 function removeMed(uid) {
   var before = snap(), m = state.meds.filter(function (x) { return x.uid === uid; })[0];
@@ -2241,14 +2544,16 @@ document.addEventListener('click', function (e) {
   var o = e.target.closest('[data-open]');
   if (o) { openSheet(o.dataset.open); return; }
   var b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.dec) decide(+b.dataset.uid, b.dataset.dec);
+  if (b.dataset.casc) answerCasc(b.dataset.casc, b.dataset.v);
+  else if (b.dataset.dec) decide(+b.dataset.uid, b.dataset.dec);
   else if (b.dataset.rm) removeMed(+b.dataset.rm);
   else if (b.dataset.go) { var g = $(b.dataset.go); if (g) g.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
   else if (b.dataset.view) nav(b.dataset.view);
   else if (b.hasAttribute('data-close')) { closeAll(); syncModal(); }
-  else if (b.hasAttribute('data-example')) loadExample();
+  else if (b.hasAttribute('data-example')) loadExample(b.dataset.example === '2' ? 2 : 1);
+  else if (b.hasAttribute('data-clear-ex')) resetAll();
 });
-document.addEventListener('toggle', function (e) { if (e.target.id === 'gInfo') infoOpen = e.target.open; }, true);
+document.addEventListener('toggle', function (e) { if (e.target.id === 'gInfo') infoOpen = e.target.open; if (e.target.id === 'gOor') oorOpen = e.target.open; }, true);
 $('scrim').addEventListener('click', function () { closeAll(); syncModal(); });
 $('shClose').addEventListener('click', function () { closeSheet(); syncModal(); });
 $('aboutBtn').addEventListener('click', function () { $('about').hidden = false; $('scrim').hidden = false; lockScroll(); openedModal(); });
@@ -2269,7 +2574,7 @@ function copyNote(btn) {
 $('copyBtn').addEventListener('click', function () { copyNote($('copyBtn')); });
 function resetAll(msg) {
   var before = snap();
-  state.p = { age: null, sex: '', wt: null, cr: null, egfrLab: null, cond: {} }; state.meds = []; state.dec = {}; state.example = false; state.collapsed = false;
+  state.p = { age: null, sex: '', wt: null, cr: null, egfrLab: null, cond: {} }; state.meds = []; state.dec = {}; state.casc = {}; state.example = false; state.collapsed = false;
   closeAll(); closeReview();
   writePatient(); $('moreDrawer').open = false; $('copymsg').textContent = ''; render(); nav('vInput');
   toast(msg || 'נוקה. מטופל חדש.', msg ? null : function () { restore(before); });
@@ -2283,10 +2588,11 @@ document.addEventListener('visibilitychange', function () { if (!document.hidden
 var rzT = null; window.addEventListener('resize', function () { clearTimeout(rzT); rzT = setTimeout(render, 150); });
 
 /* ---------- boot ---------- */
-function loadExample() {
-  state.p = JSON.parse(JSON.stringify(EXAMPLE.p));
-  state.meds = EXAMPLE.meds.map(function (x, i) { return { uid: i + 1, id: x[0], label: x[1] }; });
-  state.nextUid = state.meds.length + 1; state.dec = {}; state.example = true; state.collapsed = true;
+function loadExample(n) {
+  var ex = n === 2 ? EXAMPLE2 : EXAMPLE;
+  state.p = JSON.parse(JSON.stringify(ex.p));
+  state.meds = ex.meds.map(function (x, i) { return { uid: i + 1, id: x[0], label: x[1] }; });
+  state.nextUid = state.meds.length + 1; state.dec = {}; state.casc = {}; state.example = n === 2 ? 2 : 1; state.collapsed = true;
   writePatient(); render(); nav('vFind');  /* opened by a tap, so Back returns to the empty list */
 }
 function boot(data) {
@@ -2299,6 +2605,22 @@ var hot = window.claude && window.claude.hot;
 if (hot && hot.snapshot) hot.snapshot(function () { return snap(); });
 if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data ? hot.data : {});
 }
+
+/* ---------- display: follows the phone, or light/dark by choice (only this choice is remembered, never patient data) ---------- */
+var THEME_KEY = 'poly-theme';
+function applyTheme(t) {
+  if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+  else { document.documentElement.removeAttribute('data-theme'); t = 'auto'; }
+  var el = $(t === 'light' ? 'thLight' : t === 'dark' ? 'thDark' : 'thAuto'); if (el) el.checked = true;
+}
+(function () {
+  var t = 'auto';
+  try { t = localStorage.getItem(THEME_KEY) || 'auto'; } catch (e) {}
+  applyTheme(t);
+  document.querySelectorAll('input[name="theme"]').forEach(function (el) {
+    el.addEventListener('change', function () { applyTheme(el.value); try { localStorage.setItem(THEME_KEY, el.value); } catch (e) {} });
+  });
+})();
 
 </script>
 <script>
